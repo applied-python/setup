@@ -1,4 +1,4 @@
-# 🔴 Set Up Machine (Once per machine)
+# 🔴 Set Up Machine
 
 <!-- On a page that could be read aloud,
 use two asterisks instead of backticks
@@ -12,32 +12,31 @@ for code. -->
 
 Professional Python projects depend on several tools working together:
 
-- GitHub stores projects,
-- Git tracks changes,
-- **uv** installs and manages Python and runs project code and tools,
-- Visual Studio Code provides the coding workspace, and
-- local folders keep work organized.
+- GitHub stores projects, and Git tracks changes.
+- **uv** manages Python, dependencies, and project execution.
+- Visual Studio Code provides the coding workspace.
 
-Careful setup reduces errors later.
-
-Project problems are easier to solve when the
-machine, tools, folders, and Git identity have been configured correctly.
-
-For best results, **complete each step carefully** and
-**ensure everything works** as expected before continuing.
+Organized local folders and careful setup reduce errors later.
 
 </details>
 
-!!! prerequisite "⚠️ New to Terminals, Git, or Repositories?"
+!!! prerequisite "New to Terminals, Git, or Repositories?"
 
-    This guide assumes you can open a terminal and run a command.
-    If that is new to you (it often is), start with
-    [**Applied Computing Foundations**](../foundations/index.md),
-    a short prerequisite.
-
----
+    Start with
+    [**Applied Computing Foundations**](../foundations/index.md)
+    if these concepts are new.
 
 ## Steps
+
+Complete and verify each step before marking it done.
+
+<div class="ap-setup-progress" markdown="1">
+
+<div class="ap-progress-summary" hidden>
+  <strong>Your progress</strong>
+  <span class="ap-progress-count" aria-live="polite">0/6</span>
+  <progress value="0" max="6" aria-label="Setup progress"></progress>
+</div>
 
 1. [Create GitHub Account](01-create-github-account.md)
 2. [Create **Repos** Folder (for Git projects)](02-create-repos-folder.md)
@@ -47,17 +46,20 @@ For best results, **complete each step carefully** and
    [macOS](04b-mac-install-tools.md) OR
    [Windows](04c-windows-install-tools.md)
 5. [Configure Git with name and email](05-configure-git.md)
+6. [🛑 Verify Machine Setup](#verify-machine-setup)
 
-Note: Your Repos folder must be in a non-cloud-synced location.
-For best results, follow instructions carefully.
+</div>
 
----
+!!! warning "Important"
 
-## Success
+    Your Repos folder must be in a non-cloud-synced location.
 
-- [ ] Get a version from **git**, **code**, and **uv**.
-- [ ] Show your Git name and **noreply** email.
-- [ ] Open a terminal in the **Repos** folder.
+## Verify Machine Setup
+
+Ensure all five previous steps work as expected.
+
+<details markdown>
+<summary>Video: Verify Your Setup</summary>
 
 <iframe
 width="100%"
@@ -68,7 +70,7 @@ referrerpolicy="strict-origin-when-cross-origin"
 allowfullscreen
 loading="lazy"></iframe>
 
-<!-- markdownlint-enable MD013 -->
+</details>
 
 ---
 

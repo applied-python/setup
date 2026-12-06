@@ -31,6 +31,13 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Versions are driven by git tags. Tag `vX.Y.Z` to release.
 - Docs are deployed per version tag and aliased to **latest**.
 
+## One-Time Repository Configuration
+
+- Configure GitHub Pages to deploy using GitHub Actions.
+- Configure Google Analytics following
+  [SET-UP-GOOGLE-ANALYTICS.md](./SET-UP-GOOGLE-ANALYTICS.md).
+- Verify all deployment workflows succeed before tagging.
+
 ## Release Procedure (Required)
 
 Follow these steps exactly when creating a new release.

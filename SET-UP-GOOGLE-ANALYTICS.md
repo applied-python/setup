@@ -20,7 +20,9 @@ The browser never receives Google credentials.
 
 ## Overview: Configuration Values
 
-Configure these GitHub Actions repository variables:
+### Option A: Just One Repo
+
+Configure these GitHub Actions **repository variables**:
 
 - `GA4_PROPERTY_ID`: numeric GA4 property ID
 - `GA4_SERVICE_ACCOUNT`: service-account email address
@@ -28,6 +30,21 @@ Configure these GitHub Actions repository variables:
 
 These values are identifiers, not secrets.
 This integration requires no GitHub Actions repository secret.
+
+### Option B: Multiple Repos in an Organization
+
+If multiple repos in the same organization, you can do this once per organization.
+
+Configure these **organization variables** for the GitHub organization.
+See: Organization / Settings / Secrets and variables / Actions /
+New Organization Variable:
+
+| Variable                         | Value                                                                                           |
+| -------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `GA4_PROPERTY_ID`                | `567566166`                                                                                     |
+| `GA4_SERVICE_ACCOUNT`            | `ga4-reader@github-pages-analytics.iam.gserviceaccount.com`                                     |
+| `GCP_WORKLOAD_IDENTITY_PROVIDER` | `projects/1042347948420/locations/global/workloadIdentityPools/github-actions/providers/github` |
+
 
 ## Google Analytics Links
 
@@ -170,13 +187,18 @@ the Workload Identity setup must be completed before proceeding.
 
 ### 2.4. Wire Up and Verify
 
-The GitHub **Variables** tab must now contain:
+The GitHub **Variables** must now contain:
 
 - `GA4_PROPERTY_ID`: a number
 - `GA4_SERVICE_ACCOUNT`: an email address
 - `GCP_WORKLOAD_IDENTITY_PROVIDER`: a path beginning with `projects/`
 
-In the console.cloud.google.com for this account open a cloud shell in the browser and run:
+Go to **console.cloud.google.com** and click Console (by profile).
+Pick the project: `github-pages-analytics`.
+Click the terminal icon upper left to Activate Cloud Shell.
+Authorize it.
+
+Run:
 
 ```shell
 GA_PROJECT_ID="github-pages-analytics"
@@ -234,7 +256,7 @@ Add to zensical.toml (use your property ID as described in the toml file):
 ```toml
 [project.extra.analytics]
 provider = "google"
-property = "G-E2DY1M4TB4"
+property = "G-YV5GSEDP3R" # Use the Measurement ID from the Google Analytics web stream.
 ```
 
 ## Task 4. Ignore the Generated File
