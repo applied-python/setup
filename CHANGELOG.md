@@ -41,9 +41,15 @@ Follow these steps exactly when creating a new release.
 1.2. `pyproject.toml` - update `fallback-version`
 1.3. CHANGELOG.md: add section, move unreleased entries, update links
 
-### Task 2. Validate
+### Task 2. Set Up & Validate
 
 ```shell
+git add -A
+
+git update-index --chmod=+x .github/scripts/sbom_conversion.py
+git update-index --chmod=+x .github/scripts/sbom_generate.py
+git update-index --chmod=+x .github/scripts/sbom_generation_comparison.py
+
 ./sit.ps1
 
 # Update GitHub Actions and pin all action references to immutable SHAs
@@ -51,10 +57,15 @@ uvx gha-tools autoupdate --pin=all --write .github/workflows
 
 # Then audit the resulting GitHub configuration for security findings
 uvx zizmor@latest .github/
-# one informational notice is fine
+# one informational/ignored and some supressed are still fine
 
 uvx cffconvert --validate
 npx markdownlint-cli2 --fix
+
+uv lock --upgrade
+uv sync
+
+uvx --with packaging validate-pyproject pyproject.toml
 
 uv run ty check
 uv run python -m pytest

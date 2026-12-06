@@ -101,7 +101,9 @@ PowerShell may prevent a `.ps1` script from running because of its execution pol
 
 If you see an error such as **"is not digitally signed"** or
 **"You cannot run this script on the current system"**,
-<!-- see [Windows PowerShell Execution Policy Troubleshooting](../../reference/python/troubleshooting.md#windows-powershell-error-execution-policy-not-digitally-signed). -->
+<!-- see
+[Windows PowerShell Execution Policy Troubleshooting](../../reference/python/troubleshooting.md#windows-powershell-error-execution-policy-not-digitally-signed)
+. -->
 
 The troubleshooting guide explains how to temporarily allow a trusted script
 to run without permanently changing your machine's execution policy.

@@ -25,17 +25,13 @@
 [![Check Links](https://github.com/applied-python/setup/actions/workflows/links.yml/badge.svg?branch=main)](https://github.com/applied-python/setup/actions/workflows/links.yml)
 [![Dependabot](https://img.shields.io/badge/Dependabot-enabled-brightgreen.svg)](https://github.com/applied-python/setup/security)
 
-> Reusable professional Python workflows,
-> setup guidance, and troubleshooting
-> for course and project repositories.
+> Build with confidence.
 
 <!--
 REQ: Title, badges, and positioning statement appear before anything else.
 WHY: README opens with exactly one page title, credibility signals,
 then a concise scope statement.
 -->
-
-> Build with confidence.
 
 ## Setup Guide
 
