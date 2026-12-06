@@ -35,7 +35,7 @@ then a concise scope statement.
 
 ## Setup Guide
 
-[**Set Up Your Computer**](https://applied-python.github.io/setup/)
+[**Get Ready**](https://applied-python.github.io/setup/)
 
 Prepare a computer for professional Python projects
 on Windows, macOS, or Linux.

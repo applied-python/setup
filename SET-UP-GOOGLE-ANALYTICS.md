@@ -45,7 +45,6 @@ New Organization Variable:
 | `GA4_SERVICE_ACCOUNT`            | `ga4-reader@github-pages-analytics.iam.gserviceaccount.com`                                     |
 | `GCP_WORKLOAD_IDENTITY_PROVIDER` | `projects/1042347948420/locations/global/workloadIdentityPools/github-actions/providers/github` |
 
-
 ## Google Analytics Links
 
 - [analytics](https://developers.google.com/analytics) - learn

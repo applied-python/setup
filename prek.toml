@@ -1,7 +1,7 @@
 # ============================================================
 # prek.toml (ALL-PY-SRC-REPOS)
 # ============================================================
-# Updated: 2026-10-11
+# Updated: 2026-12-06
 #
 # WHAT: A configuration file for automated Git hooks.
 #       Git tracks changes to project files and records them in commits.
@@ -45,17 +45,17 @@
 # OPTIONAL RECOMMENDED INSTALL AND UPDATE:
 #
 #   uvx prek install --force
-#   uvx prek update --freeze --cooldown-days 7
+#   uvx prek update
 #
 # OPTIONAL RECOMMENDED USAGE (run hooks on all Git-tracked files):
 #
-#   git add -A
+#   git add .
 #   uvx prek run --all-files
 #
 # IF CHECKS FAIL: Some hooks automatically fix problems.
 #                 Review the changes, stage them, and run the checks again.
 #
-#   git add -A
+#   git add .
 #   uvx prek run --all-files
 #
 # OPTIONAL SKIP: Bypass local Git hooks when necessary.

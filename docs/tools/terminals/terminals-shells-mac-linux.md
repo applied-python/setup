@@ -92,7 +92,3 @@ command -v uv
 ```
 
 The difference between outputs explains the problem.
-
----
-
-[◄ Back to 🏠 Guide Home](https://applied-python.github.io/setup/)

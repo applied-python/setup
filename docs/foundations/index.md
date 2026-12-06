@@ -1,4 +1,4 @@
-# 🏠 Applied Computing Foundations
+# Applied Computing Foundations
 
 <!-- On a page that could be read aloud,
 use two asterisks instead of backticks
@@ -35,4 +35,4 @@ allowfullscreen></iframe>
 
 ---
 
-[◄ Back to 🏠 Guide Home](../index.md)
+[◄ Back to Guide Home](../index.md)

@@ -1,119 +1,141 @@
 ---
-title: Applied Python Setup
+title: Get Ready
 hide:
   - navigation
   - toc
 ---
 
+<!-- On a page that could be read aloud,
+use two asterisks instead of backticks
+for code. -->
+
 <div class="ap-hero">
 
-<p class="ap-eyebrow">APPLIED PYTHON</p>
-
-<h1>Set Up Your Computer</h1>
-
 <svg class="ap-network"
-     viewBox="0 0 400 260"
+     viewBox="0 0 1200 220"
+     preserveAspectRatio="xMaxYMid slice"
      xmlns="http://www.w3.org/2000/svg"
      aria-hidden="true"
      focusable="false">
-
   <defs>
-    <radialGradient id="ap-halo">
-      <stop offset="0%" stop-color="currentColor"
-            stop-opacity=".30"/>
-      <stop offset="100%" stop-color="currentColor"
-            stop-opacity="0"/>
-    </radialGradient>
+    <filter id="ap-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
 
-  <g class="ap-connections">
-    <path d="M64 55 L200 130"/>
-    <path d="M200 30 L200 130"/>
-    <path d="M336 55 L200 130"/>
-    <path d="M64 205 L200 130"/>
-    <path d="M200 230 L200 130"/>
-    <path d="M336 205 L200 130"/>
+  <g class="ap-links">
+    <path d="M440 130 L560 40 L720 60 L860 90 L1060 80 L1200 110"/>
+    <path d="M500 220 L600 200 L640 120 L800 160 L980 150 L1120 180 L1200 160"/>
+    <path d="M560 40 L640 120 L700 190"/>
+    <path d="M720 60 L800 160 L900 210"/>
+    <path d="M860 90 L940 30 L1020 20 L1160 40 L1200 20"/>
+    <path d="M940 30 L980 150 L1060 80 L1160 40"/>
+    <path d="M800 160 L860 90"/>
+    <path d="M1060 80 L1120 180"/>
+    <path d="M700 190 L800 160"/>
+    <path d="M640 120 L720 60"/>
   </g>
 
-  <path class="ap-perimeter"
-        d="M64 55 L200 30 L336 55
-           L336 205 L200 230 L64 205 Z"/>
-
-  <g fill="url(#ap-halo)">
-    <circle cx="64" cy="55" r="28"/>
-    <circle cx="200" cy="30" r="28"/>
-    <circle cx="336" cy="55" r="28"/>
-    <circle cx="64" cy="205" r="28"/>
-    <circle cx="200" cy="230" r="28"/>
-    <circle cx="336" cy="205" r="28"/>
-    <circle cx="200" cy="130" r="80"/>
+  <g class="ap-pulses" filter="url(#ap-glow)">
+    <path pathLength="100" style="--d: 7s; --t: 0s"
+          d="M440 130 L560 40 L720 60 L860 90 L1060 80 L1200 110"/>
+    <path pathLength="100" style="--d: 9s; --t: -3s"
+          d="M500 220 L600 200 L640 120 L800 160 L980 150 L1120 180 L1200 160"/>
+    <path pathLength="100" style="--d: 6s; --t: -1.5s"
+          d="M860 90 L940 30 L1020 20 L1160 40 L1200 20"/>
+    <path pathLength="100" style="--d: 5s; --t: -4s"
+          d="M940 30 L980 150 L1060 80 L1160 40"/>
+    <path pathLength="100" style="--d: 4s; --t: -2s"
+          d="M720 60 L800 160 L900 210"/>
   </g>
 
   <g class="ap-nodes">
-    <circle cx="64" cy="55" r="4"/>
-    <circle cx="200" cy="30" r="4"/>
-    <circle cx="336" cy="55" r="4"/>
-    <circle cx="64" cy="205" r="4"/>
-    <circle cx="200" cy="230" r="4"/>
-    <circle cx="336" cy="205" r="4"/>
+    <circle cx="560" cy="40" r="2.5"/>
+    <circle cx="640" cy="120" r="2.5"/>
+    <circle cx="720" cy="60" r="2.5"/>
+    <circle cx="800" cy="160" r="2.5"/>
+    <circle cx="860" cy="90" r="2.5"/>
+    <circle cx="940" cy="30" r="2.5"/>
+    <circle cx="980" cy="150" r="2.5"/>
+    <circle cx="1060" cy="80" r="2.5"/>
+    <circle cx="1120" cy="180" r="2.5"/>
+    <circle cx="1160" cy="40" r="2.5"/>
+    <circle cx="700" cy="190" r="2.5"/>
+    <circle cx="600" cy="200" r="2.5"/>
+    <circle cx="1020" cy="20" r="2.5"/>
   </g>
-
-  <g class="ap-signals">
-    <circle r="3">
-      <animateMotion dur="2.4s" repeatCount="indefinite"
-                     path="M64 55 L200 130"/>
-    </circle>
-    <circle r="3">
-      <animateMotion dur="2.2s" repeatCount="indefinite"
-                     path="M200 30 L200 130"/>
-    </circle>
-    <circle r="3">
-      <animateMotion dur="2.1s" repeatCount="indefinite"
-                     path="M336 55 L200 130"/>
-    </circle>
-    <circle r="3">
-      <animateMotion dur="2.3s" repeatCount="indefinite"
-                     path="M64 205 L200 130"/>
-    </circle>
-    <circle r="3">
-      <animateMotion dur="2.0s" repeatCount="indefinite"
-                     path="M200 230 L200 130"/>
-    </circle>
-    <circle r="3">
-      <animateMotion dur="2.4s" repeatCount="indefinite"
-                     path="M336 205 L200 130"/>
-    </circle>
-  </g>
-
-  <g class="ap-computer">
-    <rect x="165" y="104" width="70" height="47" rx="5"/>
-    <path d="M165 156 H235 L245 164 H155 Z"/>
-    <path d="M188 124 L194 130 L188 136"/>
-    <path d="M200 136 H213"/>
-  </g>
-
-  <g class="ap-labels">
-    <text x="64" y="37">GitHub</text>
-    <text x="200" y="16">Git</text>
-    <text x="336" y="37">VS Code</text>
-    <text x="64" y="226">Repos</text>
-    <text x="200" y="251">Python</text>
-    <text x="336" y="226">uv</text>
-  </g>
-
 </svg>
-<button type="button"
-        class="ap-animation-toggle"
-        hidden>
-  ⏸ Pause animation
-</button>
 
-<p class="ap-tagline">Build with confidence.</p>
+<div class="ap-hero-text">
+  <p class="ap-kicker">Applied Python</p>
+  <h1>Get ready.</h1>
+  <p class="ap-lede">Seven steps, about an hour.
+  Do this once per computer.</p>
+</div>
 
-<a class="ap-button" href="workflow-a-set-up-machine/">
-  🔴 Get Started
-</a>
-
-<p class="ap-note">Complete this setup once per computer.</p>
+<button type="button" class="ap-animation-toggle" hidden>Pause animation</button>
 
 </div>
+
+<div class="ap-os-picker"></div>
+
+## Steps
+
+Work in order. Each step ends with a check;
+mark a step done only after its check passes.
+
+<div class="ap-setup-progress" markdown="1">
+
+<div class="ap-progress-summary" hidden>
+  <strong>Your progress</strong>
+  <span class="ap-progress-count" aria-live="polite">0/7</span>
+  <progress value="0" max="7" aria-label="Setup progress"></progress>
+</div>
+
+1. [Create a GitHub account](create-github-account.md) <span class="ap-time">10 min</span>
+2. [Create a **Repos** folder](create-repos-folder.md) <span class="ap-time">5 min</span>
+3. [Show file extensions and hidden files](view-hidden-files-and-extensions.md)
+   <span class="ap-time">5 min</span>
+4. [Install and configure Git](install-git.md) <span class="ap-time">15 min</span>
+5. [Install VS Code](install-vscode.md) <span class="ap-time">10 min</span>
+6. [Install **uv**](install-uv.md) <span class="ap-time">5 min</span>
+7. [Verify your setup](verify.md) <span class="ap-time">5 min</span>
+
+</div>
+
+## Before you start
+
+- **Use a computer you can install software on.**
+  Work-managed computers often block installers.
+  If yours does, use a personal computer or ask IT to install
+  Git, VS Code, and uv for you.
+- **Keep this guide open** in one window
+  and do the work in another.
+- **Copy and paste commands** rather than retyping them.
+  Every code block has a copy button in its top-right corner.
+
+<details markdown>
+<summary>Why these tools?</summary>
+
+Professional Python projects depend on several tools working together:
+
+- **GitHub** stores projects online; **Git** tracks changes on your computer.
+- **VS Code** is the editor where you open, edit, and run project files.
+- **uv** installs Python and each project's packages.
+
+Organized local folders and careful setup prevent most problems later.
+
+</details>
+
+<details markdown>
+<summary>New to terminals, files and folders, or Git?</summary>
+
+Read [Applied Computing Foundations](foundations/index.md) first.
+It makes every step below easier.
+
+</details>

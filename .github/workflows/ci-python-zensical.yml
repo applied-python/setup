@@ -1,7 +1,7 @@
 # ============================================================
 # .github/workflows/ci-python-zensical.yml (ALL-PY-SRC-REPOS)
 # ============================================================
-# Updated: 2026-11-24
+# Updated: 2026-12-06
 #
 # WHAT: A GitHub Actions workflow that automatically checks project quality.
 #       GitHub Actions is GitHub's built-in project automation service.
@@ -67,7 +67,7 @@ jobs:
       # ============================================================
 
       - name: A1) Checkout repository code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
         # WHY: Required so all subsequent steps can access repo files.
@@ -143,9 +143,26 @@ jobs:
       # C) COVERAGE & TESTING: Python tests
       # ============================================================
       - name: C1) Run pytest
-        run: uv run python -m pytest
+        run: |
+          if [ -n "$(find tests -type f \( -name 'test_*.py' -o -name '*_test.py' \) 2>/dev/null)" ]; then
+            set +e
+            uv run python -m pytest
+            code=$?
+            set -e
+            if [ "$code" -eq 5 ]; then
+              echo "::notice title=No tests collected::pytest found no tests. Add at least one function named test_... to a file in tests/."
+              exit 0
+            fi
+            exit "$code"
+          else
+            echo "::notice title=Tests skipped::To run tests, add a tests/ folder to the project root with at least one test file, such as tests/test_example.py."
+            echo "Tests skipped. Add a tests/ folder with at least one test file, such as tests/test_example.py." >> "$GITHUB_STEP_SUMMARY"
+          fi
         # WHY: Confirm all Python tests pass in a clean CI environment.
-        # OBS: pytest config lives in pyproject.toml [tool.pytest.ini_options].
+        # WHY: Skip with a clear notice (not a failure) when the project has no tests yet.
+        # OBS: pytest exit code 5 means no tests were collected; treated as a notice.
+        # OBS: Failing tests still fail the workflow.
+        # OBS: pytest config lives in .pytest.toml.
         # OBS: Not included in hooks because tests can be slow.
 
       # ============================================================
@@ -156,7 +173,8 @@ jobs:
           if [ -f "zensical.toml" ]; then
             uv run python -m zensical build
           else
-            echo "No zensical.toml found; skipping docs build."
+            echo "::notice title=Docs build skipped::To build docs, add zensical.toml to the project root folder."
+            echo "Docs build skipped. To build docs, add zensical.toml to the project root folder." >> "$GITHUB_STEP_SUMMARY"
           fi
         # WHY: Confirm documentation builds without errors.
         # OBS: This workflow builds only; deployment is handled separately.

@@ -1,222 +1,399 @@
 /* ============================================================
    applied-python.css
-   Shared visual identity for Applied Python documentation.
+   Visual identity for Applied Python documentation.
+   Neutral ink/paper palette with one green accent.
+   Light, dark, and system themes are set in zensical.toml.
    ============================================================ */
 
-/* Appearance */
+/* === Palette === */
+
+:root {
+  --ap-ink: #0e1211;
+  --ap-accent: #006747;
+  --ap-glow: #6ee7b7;
+}
 
 [data-md-color-scheme="default"] {
-  --ap-surface: #f4f7fb;
-  --ap-network: #2563eb;
-  --ap-label: #334155;
-  --ap-border: #dbe4ef;
-  --ap-button: #1d4ed8;
+  --ap-fg: #141716;
+  --ap-muted: #5d6360;
+  --ap-border: #e2e5e3;
+  --ap-surface: #f5f6f5;
+  --ap-link: #006747;
+
+  --md-typeset-a-color: var(--ap-link);
+  --md-accent-fg-color: #004d35;
 }
 
 [data-md-color-scheme="slate"] {
-  --ap-surface: #111827;
-  --ap-network: #60a5fa;
-  --ap-label: #cbd5e1;
-  --ap-border: #334155;
-  --ap-button: #1d4ed8;
+  --ap-fg: #e7e9e8;
+  --ap-muted: #9aa19d;
+  --ap-border: #2b302e;
+  --ap-surface: #171b1a;
+  --ap-link: #4fc796;
+
+  --md-default-bg-color: #0f1211;
+  --md-default-fg-color--light: #a9afac;
+  --md-code-bg-color: #171b1a;
+  --md-typeset-a-color: var(--ap-link);
+  --md-accent-fg-color: #7fdcb4;
 }
 
-/* === Landing page === */
+/* Header bar: ink in both themes. */
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--ap-ink);
+  --md-primary-fg-color--light: #2a302e;
+  --md-primary-fg-color--dark: #000000;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.7);
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color--transparent: rgba(0, 103, 71, 0.1);
+  --md-accent-bg-color: #ffffff;
+}
+
+.md-typeset h1 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ap-fg);
+}
+
+.md-typeset h2 {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* === Hero (home page) === */
 
 .md-typeset .ap-hero {
-  max-width: 960px;
-  margin: 1rem auto;
-  padding: clamp(1.25rem, 5vw, 3rem);
-  border: 1px solid var(--ap-border);
-  border-radius: 1.25rem;
-  background: var(--ap-surface);
-  text-align: center;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 0 0 1.5rem;
+  padding: 2.25rem 2rem 2rem;
+  border-radius: 0.5rem;
+  background: var(--ap-ink);
+  color: #ffffff;
 }
 
-.md-typeset .ap-eyebrow {
-  margin: 0 0 0.75rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: var(--ap-label);
+[data-md-color-scheme="slate"] .md-typeset .ap-hero {
+  box-shadow: inset 0 0 0 1px #262c2a;
+}
+
+.md-typeset .ap-hero-text {
+  position: relative;
+  max-width: 28rem;
+}
+
+.md-typeset .ap-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ap-glow);
 }
 
 .md-typeset .ap-hero h1 {
   margin: 0;
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
-  font-weight: 700;
-  color: var(--md-default-fg-color);
-}
-
-.md-typeset .ap-tagline {
-  margin: 1rem 0;
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.md-typeset .ap-note {
-  margin: 0.75rem 0 0;
-  font-size: 0.7rem;
-  color: var(--ap-label);
-}
-
-/* === Primary action === */
-
-.md-typeset .ap-button {
-  display: inline-block;
-  padding: 0.65rem 1.75rem;
-  border-radius: 0.5rem;
-  background: var(--ap-button);
-  color: #ffffff;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.md-typeset .ap-button:hover {
-  background: #1e40af;
+  font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+  line-height: 1.15;
   color: #ffffff;
 }
 
-.md-typeset .ap-button:focus-visible {
-  outline: 3px solid var(--ap-network);
-  outline-offset: 4px;
+.md-typeset .ap-lede {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.72);
 }
 
-/* === Animated network === */
+/* === Network animation === */
 
 .ap-network {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-width: 560px;
-  height: auto;
-  margin: 1.5rem auto;
-  color: var(--ap-network);
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  /* Fade the network out behind the title. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 15%, #000 55%);
+  mask-image: linear-gradient(90deg, transparent 15%, #000 55%);
 }
 
-.ap-connections {
+.ap-links path {
   fill: none;
-  stroke: currentColor;
-  stroke-width: 1.2;
-  opacity: 0.45;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1;
 }
 
-.ap-perimeter {
+.ap-nodes circle {
+  fill: rgba(255, 255, 255, 0.5);
+}
+
+.ap-pulses path {
   fill: none;
-  stroke: currentColor;
-  stroke-width: 0.8;
-  stroke-dasharray: 3 6;
-  opacity: 0.3;
-}
-
-.ap-nodes {
-  fill: currentColor;
-}
-
-.ap-signals {
-  fill: currentColor;
-  filter: drop-shadow(0 0 4px currentColor);
-}
-
-.ap-computer {
-  fill: var(--ap-surface);
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linejoin: round;
+  stroke: var(--ap-glow);
+  stroke-width: 2.2;
   stroke-linecap: round;
+  /* pathLength="100": a short light segment, then a long gap. */
+  stroke-dasharray: 3 200;
+  stroke-dashoffset: 3;
+  animation: ap-travel var(--d, 6s) linear var(--t, 0s) infinite;
 }
 
-.ap-labels {
-  fill: var(--ap-label);
-  font-family: system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  text-anchor: middle;
+@keyframes ap-travel {
+  from { stroke-dashoffset: 3; }
+  to   { stroke-dashoffset: -100; }
 }
 
-/* === Animation control === */
+.ap-network.ap-paused .ap-pulses path {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-pulses path {
+    animation-play-state: paused;
+  }
+}
 
 .md-typeset .ap-animation-toggle {
-  padding: 0.3rem 0.75rem;
-  border: 1px solid var(--ap-border);
-  border-radius: 0.4rem;
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.6rem;
+  padding: 0.15rem 0.5rem;
+  border: 0;
+  border-radius: 0.25rem;
   background: transparent;
-  color: var(--ap-label);
-  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.6rem;
   cursor: pointer;
 }
 
-.md-typeset .ap-animation-toggle:hover {
-  color: var(--ap-network);
-  border-color: var(--ap-network);
-}
-
+.md-typeset .ap-animation-toggle:hover,
 .md-typeset .ap-animation-toggle:focus-visible {
-  outline: 2px solid var(--ap-network);
-  outline-offset: 3px;
+  color: #ffffff;
+  outline: 1px solid rgba(255, 255, 255, 0.4);
 }
 
-/* Keep the graphic static unless animation is enabled. */
+/* === OS picker and per-OS content === */
 
-.ap-network:not(.ap-playing) .ap-signals {
-  visibility: hidden;
+html[data-ap-os="windows"] .ap-os:not([data-os~="windows"]),
+html[data-ap-os="mac"] .ap-os:not([data-os~="mac"]),
+html[data-ap-os="linux"] .ap-os:not([data-os~="linux"]) {
+  display: none !important;
 }
 
-/* === Setup progress === */
+.md-typeset .ap-pagebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.md-typeset .ap-pagebar .ap-step {
+  margin: 0;
+}
+
+.md-typeset .ap-os-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  font-size: 0.7rem;
+  color: var(--ap-muted);
+}
+
+.md-typeset .ap-pagebar .ap-os-picker {
+  margin: 0;
+}
+
+.md-typeset .ap-os-choices {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--ap-border);
+  border-radius: 0.4rem;
+  background: var(--ap-surface);
+}
+
+.md-typeset .ap-os-choices button {
+  padding: 0.25rem 0.7rem;
+  border: 0;
+  border-radius: 0.3rem;
+  background: transparent;
+  color: var(--ap-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.md-typeset .ap-os-choices button:hover {
+  color: var(--ap-fg);
+}
+
+.md-typeset .ap-os-choices button[aria-pressed="true"] {
+  background: var(--ap-fg);
+  color: var(--md-default-bg-color);
+}
+
+.md-typeset .ap-os-choices button:focus-visible {
+  outline: 2px solid var(--ap-link);
+  outline-offset: 1px;
+}
+
+/* "Open a terminal" and similar how-to callouts. */
+.md-typeset .ap-howto {
+  margin: 1rem 0;
+  padding: 0.6rem 0.9rem;
+  border-left: 3px solid var(--ap-accent);
+  border-radius: 0 0.3rem 0.3rem 0;
+  background: var(--ap-surface);
+}
+
+.md-typeset .ap-howto > :first-child { margin-top: 0; }
+.md-typeset .ap-howto > :last-child { margin-bottom: 0; }
+
+[data-md-color-scheme="slate"] .md-typeset .ap-howto {
+  border-left-color: var(--ap-link);
+}
+
+/* === Step pages === */
+
+.md-typeset .ap-step {
+  margin: 0 0 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ap-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.md-typeset .ap-icons img {
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+/* === Setup progress (home page) === */
 
 .ap-setup-progress {
-    --ap-progress-color: #dc2626;
+  --ap-progress-color: var(--ap-accent);
+}
+
+[data-md-color-scheme="slate"] .ap-setup-progress {
+  --ap-progress-color: var(--ap-link);
 }
 
 .ap-progress-summary {
-    margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
 }
 
 .ap-progress-count {
-    float: right;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
+  float: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .ap-progress-summary progress {
-    display: block;
-    width: 100%;
-    height: 0.5rem;
-    margin-top: 0.5rem;
-    accent-color: var(--ap-progress-color);
+  display: block;
+  width: 100%;
+  height: 0.35rem;
+  margin-top: 0.4rem;
+  accent-color: var(--ap-progress-color);
+}
+
+.md-typeset .ap-setup-progress ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ap-step;
+  border-top: 1px solid var(--ap-border);
 }
 
 .md-typeset .ap-setup-progress ol > li {
-    position: relative;
-    margin-bottom: 0.6rem;
-    padding: 0.8rem 2.5rem 0.8rem 0.8rem;
-    border: 1px solid var(--ap-border);
-    border-radius: 0.5rem;
-    background: var(--ap-surface);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0.75rem 0.25rem;
+  border-bottom: 1px solid var(--ap-border);
+  counter-increment: ap-step;
 }
 
-.md-typeset .ap-setup-progress ol > li.ap-complete {
-    border-color: var(--ap-progress-color);
-    box-shadow: inset 3px 0 var(--ap-progress-color);
+.md-typeset .ap-setup-progress ol > li::before {
+  content: counter(ap-step);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--ap-border);
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ap-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.md-typeset .ap-setup-progress ol > li > a {
+  flex: 1;
+  font-weight: 600;
+}
+
+.md-typeset .ap-time {
+  flex: none;
+  font-size: 0.7rem;
+  color: var(--ap-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .ap-step-checkbox {
-    position: absolute;
-    top: 1rem;
-    right: 0.8rem;
-    width: 1rem;
-    height: 1rem;
-    accent-color: var(--ap-progress-color);
-    cursor: pointer;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--ap-progress-color);
+  cursor: pointer;
 }
 
-.ap-setup-progress.ap-all-complete {
-    --ap-progress-color: #16a34a;
+.md-typeset .ap-setup-progress ol > li.ap-complete::before {
+  content: "\2713";
+  border-color: var(--ap-progress-color);
+  background: var(--ap-progress-color);
+  color: #ffffff;
 }
 
-/* === Accessibility === */
+.md-typeset .ap-setup-progress ol > li.ap-complete > a {
+  color: var(--ap-muted);
+}
 
 @media (max-width: 480px) {
   .md-typeset .ap-hero {
-    padding: 1.25rem 0.75rem;
+    padding: 1.75rem 1.25rem 2rem;
   }
+}
+
+/* === Notes and Why blocks: neutral grey instead of the default blue === */
+/* OBS: Warnings and other typed blocks keep their own colors. */
+
+.md-typeset details:not([class]),
+.md-typeset details.note,
+.md-typeset .admonition.note {
+  border-color: var(--ap-border);
+  background-color: var(--ap-surface);
+  box-shadow: none;
+}
+
+.md-typeset details:not([class]) > summary,
+.md-typeset details.note > summary,
+.md-typeset .admonition.note > .admonition-title {
+  background-color: var(--ap-border);
+}
+
+.md-typeset details:not([class]) > summary::before,
+.md-typeset details.note > summary::before,
+.md-typeset .admonition.note > .admonition-title::before,
+.md-typeset details:not([class]) > summary::after,
+.md-typeset details.note > summary::after {
+  background-color: var(--ap-muted);
 }

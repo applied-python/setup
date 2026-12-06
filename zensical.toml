@@ -88,7 +88,17 @@ extra_javascript = [
 nav = [
     { "Home" = "index.md" },
 
-    { "Applied Computing Foundations" = [
+    { "Setup Steps" = [
+        { "1. Create a GitHub account" = "create-github-account.md" },
+        { "2. Create a Repos folder" = "create-repos-folder.md" },
+        { "3. Show file extensions and hidden files" = "view-hidden-files-and-extensions.md" },
+        { "4. Install and configure Git" = "install-git.md" },
+        { "5. Install VS Code" = "install-vscode.md" },
+        { "6. Install uv" = "install-uv.md" },
+        { "7. Verify your setup" = "verify.md" },
+    ] },
+
+    { "Applied Computing Foundations (optional)" = [
         { "Overview" = "foundations/index.md" },
         { "Know Your Computer" = "foundations/01-know-your-computer.md" },
         { "Files and Folders" = "foundations/02-files-and-folders.md" },
@@ -97,74 +107,12 @@ nav = [
         { "Concepts" = "foundations/05-foundations-glossary.md" },
     ] },
 
-    { "Workflow A. Set Up Machine" = [
-        { "Overview" = "workflow-a-set-up-machine/index.md" },
-        { "Create GitHub account" = "workflow-a-set-up-machine/01-create-github-account.md" },
-        { "Create Repos folder" = "workflow-a-set-up-machine/02-create-repos-folder.md" },
-        { "View hidden files and extensions" = "workflow-a-set-up-machine/03-view-hidden-files-and-extensions.md" },
-        { "Install tools (Linux)" = "workflow-a-set-up-machine/04a-linux-install-tools.md" },
-        { "Install tools (macOS)" = "workflow-a-set-up-machine/04b-mac-install-tools.md" },
-        { "Install tools (Windows)" = "workflow-a-set-up-machine/04c-windows-install-tools.md" },
-        { "Configure Git" = "workflow-a-set-up-machine/05-configure-git.md" },
-    ] },
-
-    { "Reference" = [
-        { "API" = "reference/api/api.md" },
-        { "Packaging" = [
-            { "Python packages" = "reference/packaging/py-packages.md" },
-            { "Python packages (core)" = "reference/packaging/py-packages-core.md" },
-            { "Python standard library" = "reference/packaging/py-standard-library.md" },
-        ] },
-        { "Python" = [
-            { "Project structure" = "reference/python/project-structure.md" },
-            { "Python file structure" = "reference/python/python-file-structure.md" },
-            { "Running Python" = "reference/python/running-python.md" },
-            { "pyproject.toml" = "reference/python/pyproject.md" },
-            { "VS Code tips" = "reference/python/python-vscode-tips.md" },
-            { "Markdown Basics" = "reference/python/writing-readme.md" },
-            { "Disk space" = "reference/python/disk-space.md" },
-            { "Troubleshooting" = "reference/python/troubleshooting.md" },
-        ] },
-        { "Problem types" = "reference/problem-types/problem-types.md" },
-        { "Hosting project docs" = "reference/project-documentation/project-docs.md" },
-    ] },
-
-    { "Tools" = [
-        { "Terminals" = [
-            { "Terminals, shells, environments" = "tools/terminals/terminals-shells-envs.md" },
-            { "macOS and Linux" = "tools/terminals/terminals-shells-mac-linux.md" },
-            { "Windows" = "tools/terminals/terminals-shells-windows.md" },
-        ] },
-        { "Visual Studio Code" = [
-            { "Extensions" = "tools/vscode/extensions.md" },
-        ] },
-        { "GitHub and CI" = [
-            { "Git hooks" = "tools/github-and-ci/00-git-hooks.md" },
-            { "CI" = "tools/github-and-ci/01-ci.md" },
-            { "Protect your main branch" = "tools/github-and-ci/02-protect-main.md" },
-            { "Accept a Dependabot pull request" = "tools/github-and-ci/03-accept-dependabot-pr.md" },
-        ] },
-        { "Prek" = "tools/prek.md" },
-        { "ty" = "tools/ty.md" },
-
-    ] },
-
-    { "Help" = [
+    { "Troubleshooting" = [
+        { "Terminals, shells, and PATH" = "tools/terminals/terminals-shells-envs.md" },
+        { "Windows: shells and PATH" = "tools/terminals/terminals-shells-windows.md" },
+        { "macOS and Linux: shells and PATH" = "tools/terminals/terminals-shells-mac-linux.md" },
+        { "VS Code extensions" = "tools/vscode/extensions.md" },
         { "Taking screenshots" = "help/taking-screenshots.md" },
-        { "Windows Smart App Control blocks python.exe" = "help/windows-smart-app-control-python.md" },
-    ] },
-
-    { "Glossary" = [
-        { "Data formats" = "glossary/data-formats.md" },
-        { "Editors" = "glossary/editors.md" },
-        { "Git and GitHub" = "glossary/git-github.md" },
-        { "Project workflow" = "glossary/project-workflow.md" },
-        { "Terminals" = "glossary/terminals.md" },
-        { "Python" = [
-            { "Environment" = "glossary/python/environment.md" },
-            { "Project structure" = "glossary/python/project-structure.md" },
-            { "Python language" = "glossary/python/python-language.md" },
-        ] },
     ] },
 ]
 
@@ -202,6 +150,8 @@ social = [
 [project.markdown_extensions]
 admonition = {} # WHY: Allows shaded blocks see https://github.com/Python-Markdown/markdown/blob/master/docs/extensions/admonition.md
 md_in_html = {} # WHY: Allow Markdown inside HTML blocks when the opening tag includes `markdown`, e.g. <details markdown>...</details>
+attr_list = {} # WHY: Allows attributes such as image width, e.g. ![alt](img.png){ width="300" }
+pymdownx.tasklist = { custom_checkbox = true } # WHY: Renders "- [ ]" verification checklists as checkboxes.
 pymdownx.superfences = { custom_fences = [{ name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" }] } # WHY: Enables support for fenced code blocks with syntax highlighting and custom options, including Mermaid diagrams.
 pymdownx.snippets = { base_path = ["includes"], check_paths = true } # WHY: Reuse authoritative procedures across workflows and fail the build if an included file is missing.
 
@@ -227,6 +177,8 @@ lang = "en" # WHY: Search plugin provides instant search functionality for docum
 [project.theme]
 # SEE: https://zensical.org/docs/setup/navigation/#instant-navigation-zensicaltoml
 features = [
+    "content.code.copy", # WHY: Copy button on every code block so commands are pasted, not retyped.
+    "navigation.footer", # WHY: Previous/Next links at the bottom of each setup step.
     "navigation.expand", # WHY: Expandable navigation helps users focus on relevant sections.
     "navigation.indexes", # WHY: Indexes provide an overview of documentation structure.
     "navigation.path", # WHY: Path navigation helps users understand location.
@@ -251,8 +203,8 @@ toggle.name = "Switch to light mode"
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
-primary = "indigo"
-accent = "blue"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun"
 toggle.name = "Switch to dark mode"
 
@@ -260,7 +212,7 @@ toggle.name = "Switch to dark mode"
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
-primary = "indigo"
-accent = "light blue"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to system preference"

@@ -13,12 +13,25 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
-## [0.1.0] - 2026-12-05
+## [0.1.0] - 2026-12-06
+
+### Added
 
 - Established Applied Python Setup as an independent resource.
 - Preserved machine setup instructions from the Guide to Professional Python.
-- Added Applied Python landing page and visual identity.
-- Added light, dark, and system appearance options.
+- Applied Python landing page and visual identity
+  (neutral palette, animated network header).
+- Light, dark, and system appearance options (system by default).
+- Seven-step setup guide with one page per step:
+  GitHub account, Repos folder, file extensions and hidden files,
+  Git, VS Code, uv, and verification.
+- Operating system picker (Windows, macOS, Linux) that guesses the reader's
+  system, remembers the choice, and shows only matching instructions.
+- Explicit per-OS instructions for opening a terminal and pasting commands.
+- Verification checklists, progress tracking, copy buttons on code blocks,
+  and Previous/Next step navigation.
+- Git configuration for default branch **main** and VS Code as Git's editor.
+- Troubleshooting for "command not found" on the Verify page.
 
 ---
 
@@ -51,42 +64,49 @@ Follow these steps exactly when creating a new release.
 ### Task 2. Set Up & Validate
 
 ```shell
-git add -A
+# Recommended: Keep uv current
+uv self update
+
+# Recommended on Windows: Keep git current
+git update-git-for-windows
 
 git update-index --chmod=+x .github/scripts/sbom_conversion.py
 git update-index --chmod=+x .github/scripts/sbom_generate.py
 git update-index --chmod=+x .github/scripts/sbom_generation_comparison.py
 
-./sit.ps1
-
 # Update GitHub Actions and pin all action references to immutable SHAs
-uvx gha-tools autoupdate --pin=all --write .github/workflows
+uvx gha-tools autoupdate --pin=all -s specific --write .github/workflows
 
 # Then audit the resulting GitHub configuration for security findings
 uvx zizmor@latest .github/
-# one informational/ignored and some supressed are still fine
+# one informational/ignored and some suppressed are still fine
 
+# Validate CITATION
 uvx cffconvert --validate
-npx markdownlint-cli2 --fix
 
-uv lock --upgrade
-uv sync
-
+# Recommended, validate pyproject.toml
 uvx --with packaging validate-pyproject pyproject.toml
 
-uv run ty check
-uv run python -m pytest
-uv run python -m zensical build
+# Recommended, requires Node.js
+npx markdownlint-cli2 --fix
 
-git add -A
-git commit -m "your message here"
-git push -u origin main
+# if Windows, get situated
+./sit.ps1
+
+# OR if Mac or Linux
+bash sit.sh
+```
+
+Recommended. Check docs. CTRL+c to quit.
+
+```shell
+uv run python -m zensical serve
 ```
 
 ### Task 4. Commit, push, tag
 
 ```shell
-git add -A
+git add .
 git commit -m "Prepare X.Y.Z"
 git push -u origin main
 ```

@@ -100,14 +100,13 @@ The difference between outputs explains the problem.
 PowerShell may prevent a `.ps1` script from running because of its execution policy.
 
 If you see an error such as **"is not digitally signed"** or
-**"You cannot run this script on the current system"**,
-<!-- see
-[Windows PowerShell Execution Policy Troubleshooting](../../reference/python/troubleshooting.md#windows-powershell-error-execution-policy-not-digitally-signed)
-. -->
+**"running scripts is disabled on this system"**,
+allow scripts for the current PowerShell window only:
 
-The troubleshooting guide explains how to temporarily allow a trusted script
-to run without permanently changing your machine's execution policy.
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
 
----
-
-[◄ Back to 🏠 Guide Home](https://applied-python.github.io/setup/)
+Then run the trusted script again in the same window.
+This does not change your machine's execution policy;
+it ends when the window closes.
