@@ -1,0 +1,75 @@
+# 🔴 Set Up Machine (Once per machine)
+
+<!-- On a page that could be read aloud,
+use two asterisks instead of backticks
+for code. -->
+
+> Set up a machine for professional Python projects.
+> Do this just once per machine (and periodically to update tools).
+
+<details markdown>
+<summary>WHY?</summary>
+
+Professional Python projects depend on several tools working together:
+
+- GitHub stores projects,
+- Git tracks changes,
+- **uv** installs and manages Python and runs project code and tools,
+- Visual Studio Code provides the coding workspace, and
+- local folders keep work organized.
+
+Careful setup reduces errors later.
+
+Project problems are easier to solve when the
+machine, tools, folders, and Git identity have been configured correctly.
+
+For best results, **complete each step carefully** and
+**ensure everything works** as expected before continuing.
+
+</details>
+
+!!! prerequisite "⚠️ New to Terminals, Git, or Repositories?"
+
+    This guide assumes you can open a terminal and run a command.
+    If that is new to you (it often is), start with
+    [**Applied Computing Foundations**](../foundations/index.md),
+    a short prerequisite.
+
+---
+
+## Steps
+
+1. [Create GitHub Account](01-create-github-account.md)
+2. [Create **Repos** Folder (for Git projects)](02-create-repos-folder.md)
+3. [View File Extensions and Hidden Files and Folders](03-view-hidden-files-and-extensions.md)
+4. Install Tools (Git, VS Code, uv):
+   [Linux/WSL](04a-linux-install-tools.md) OR
+   [macOS](04b-mac-install-tools.md) OR
+   [Windows](04c-windows-install-tools.md)
+5. [Configure Git with name and email](05-configure-git.md)
+
+Note: Your Repos folder must be in a non-cloud-synced location.
+For best results, follow instructions carefully.
+
+---
+
+## Success
+
+- [ ] Get a version from **git**, **code**, and **uv**.
+- [ ] Show your Git name and **noreply** email.
+- [ ] Open a terminal in the **Repos** folder.
+
+<iframe
+width="100%"
+style="aspect-ratio: 16 / 9; max-width: 800px; border: 0;"
+src="https://www.youtube-nocookie.com/embed/mAXZbNQUvZM?si=kXwcemMDwIWeWHPU"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+referrerpolicy="strict-origin-when-cross-origin"
+allowfullscreen
+loading="lazy"></iframe>
+
+<!-- markdownlint-enable MD013 -->
+
+---
+
+[◄ Back to 🏠 Home](../index.md)

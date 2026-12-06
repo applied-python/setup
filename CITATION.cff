@@ -1,0 +1,57 @@
+# ============================================================
+# CITATION.cff (How to cite this project)
+# ============================================================
+# REQ: Professional open projects SHOULD include this file.
+# USAGE: See https://citation-file-format.github.io/ for details.
+# check with:
+# uvx cffconvert --validate
+
+cff-version: "1.2.0"
+message: "If you use this work, please cite it using the metadata in CITATION.cff."
+type: software
+
+title: "Applied Python Setup"
+version: "0.1.0"
+date-released: "2026-12-05"
+
+authors:
+  - family-names: Case
+    given-names: Denise M.
+    orcid: "https://orcid.org/0000-0001-6165-7389"
+    affiliation: "Northwest Missouri State University, USA"
+
+repository-code: "https://github.com/applied-python/setup"
+url: "https://applied-python.github.io/setup/"
+license: MIT
+
+abstract: |
+  Applied Python Setup provides reusable, cross-platform guidance
+  for preparing a computer for professional Python projects.
+  The guide covers GitHub accounts, local workspace organization,
+  file visibility, installation of Git, Visual Studio Code, and uv,
+  Git configuration, and verification of machine readiness.
+  It supports students, instructors, and practitioners
+  with varying levels of computing experience.
+
+keywords:
+  - python
+  - applied-python
+  - professional-python
+  - machine-setup
+  - development-environment
+  - developer-tools
+  - cross-platform
+  - education
+  - teaching
+  - learning
+  - practitioners
+  - computer-science-education
+  - data-analytics-education
+  - professional-practice
+  - reproducible-workflows
+  - git
+  - github
+  - vscode
+  - uv
+  - zensical
+  - open-source

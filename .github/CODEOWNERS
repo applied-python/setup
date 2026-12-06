@@ -1,0 +1,100 @@
+# ============================================================
+# .github/CODEOWNERS
+# ============================================================
+# GENERATED FILE -- do not edit by hand.
+#
+# Source:     .accountability/surfaces.toml
+# Generator:  se-codeowners
+# Repository: setup
+# Regenerate: se-codeowners generate --output .github/CODEOWNERS
+#
+# [codeowners].informs = true means this surfaces manifest intentionally
+# informs the generated GitHub CODEOWNERS projection.
+#
+# [codeowners].requires_code_owner_review = false
+# records whether repository governance expects GitHub branch protection or
+# rulesets to require CODEOWNER review before protected changes merge.
+# Actual enforcement is configured in GitHub, not in this generated file.
+#
+# Each entry reflects the oversight_role assigned to an accountability
+# surface, resolved to a handle via [codeowners.role_handles]. GitHub
+# applies the LAST matching pattern for a given path, so order matters.
+# Surfaces are emitted by codeowners_order, then surface id.
+
+# Surface: course-home-and-navigation (role: curriculum)
+/README.md                                   @applied-python
+/docs/index.md                               @applied-python
+
+# Surface: workflow-a-machine-setup (role: curriculum)
+/docs/workflow-a-set-up-machine/**           @applied-python
+
+# Surface: workflow-b-example-project (role: curriculum)
+/docs/workflow-b-explore-example-project/**  @applied-python
+
+# Surface: workflow-c-new-project (role: curriculum)
+/docs/workflow-c-start-new-project/**        @applied-python
+
+# Surface: workflow-d-apply-skills (role: curriculum)
+/docs/workflow-d-apply-skills/**             @applied-python
+
+# Surface: workflow-e-finalize-project (role: curriculum)
+/docs/workflow-e-finalize/**                 @applied-python
+
+# Surface: ai-use-and-governance (role: curriculum)
+/docs/ai-use-and-governance/**               @applied-python
+/AI_USE.md                                   @applied-python
+
+# Surface: reference-documentation (role: curriculum)
+/docs/reference/**                           @applied-python
+/docs/tools/**                               @applied-python
+/docs/help/**                                @applied-python
+/docs/glossary/**                            @applied-python
+
+# Surface: dataset-and-portfolio-references (role: curriculum)
+/docs/datasets/**                            @applied-python
+/docs/portfolios/**                          @applied-python
+
+# Surface: documentation-build-configuration (role: tooling)
+/zensical.toml                               @applied-python
+
+# Surface: project-configuration (role: tooling)
+/pyproject.toml                              @applied-python
+/uv.lock                                     @applied-python
+
+# Surface: repository-hygiene-configuration (role: tooling)
+/.editorconfig                               @applied-python
+/.gitattributes                              @applied-python
+/.gitignore                                  @applied-python
+/.markdownlint-cli2.yaml                     @applied-python
+/prek.toml                                   @applied-python
+
+# Surface: project-log-evidence (role: curriculum)
+/project.log                                 @applied-python
+
+# Surface: repository-manifest (role: repository_governance)
+/SE_MANIFEST.toml                            @applied-python
+
+# Surface: citation-identity (role: repository_governance)
+/CITATION.cff                                @applied-python
+
+# Surface: repository-governance (role: repository_governance)
+/AGENTS.md                                   @applied-python
+/CONTRIBUTING.md                             @applied-python
+/DECISIONS.md                                @applied-python
+/CHANGELOG.md                                @applied-python
+
+# Surface: license-surface (role: repository_governance)
+/LICENSE                                     @applied-python
+
+# Surface: release-and-automation-authority (role: release)
+/.github/dependabot.yml                      @applied-python
+/.github/workflows/**                        @applied-python
+
+# Surface: generated-codeowners (role: release)
+/.github/CODEOWNERS                          @applied-python
+
+# Surface: repository-security (role: security)
+/SECURITY.md                                 @applied-python
+
+# Surface: authority-manifest (role: owner)
+/.accountability/surfaces.toml               @applied-python

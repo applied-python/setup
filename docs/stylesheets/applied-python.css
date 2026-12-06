@@ -1,0 +1,170 @@
+/* ============================================================
+   applied-python.css
+   Shared visual identity for Applied Python documentation.
+   ============================================================ */
+
+/* Appearance */
+
+[data-md-color-scheme="default"] {
+  --ap-surface: #f4f7fb;
+  --ap-network: #2563eb;
+  --ap-label: #334155;
+  --ap-border: #dbe4ef;
+  --ap-button: #1d4ed8;
+}
+
+[data-md-color-scheme="slate"] {
+  --ap-surface: #111827;
+  --ap-network: #60a5fa;
+  --ap-label: #cbd5e1;
+  --ap-border: #334155;
+  --ap-button: #1d4ed8;
+}
+
+/* Landing page */
+
+.md-typeset .ap-hero {
+  max-width: 960px;
+  margin: 1rem auto;
+  padding: clamp(1.25rem, 5vw, 3rem);
+  border: 1px solid var(--ap-border);
+  border-radius: 1.25rem;
+  background: var(--ap-surface);
+  text-align: center;
+}
+
+.md-typeset .ap-eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--ap-label);
+}
+
+.md-typeset .ap-hero h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .ap-tagline {
+  margin: 1rem 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.md-typeset .ap-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.7rem;
+  color: var(--ap-label);
+}
+
+/* Primary action */
+
+.md-typeset .ap-button {
+  display: inline-block;
+  padding: 0.65rem 1.75rem;
+  border-radius: 0.5rem;
+  background: var(--ap-button);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.md-typeset .ap-button:hover {
+  background: #1e40af;
+  color: #ffffff;
+}
+
+.md-typeset .ap-button:focus-visible {
+  outline: 3px solid var(--ap-network);
+  outline-offset: 4px;
+}
+
+/* Animated network */
+
+.ap-network {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 1.5rem auto;
+  color: var(--ap-network);
+}
+
+.ap-connections {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  opacity: 0.45;
+}
+
+.ap-perimeter {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.8;
+  stroke-dasharray: 3 6;
+  opacity: 0.3;
+}
+
+.ap-nodes {
+  fill: currentColor;
+}
+
+.ap-signals {
+  fill: currentColor;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.ap-computer {
+  fill: var(--ap-surface);
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ap-labels {
+  fill: var(--ap-label);
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-anchor: middle;
+}
+
+/* Animation control */
+
+.md-typeset .ap-animation-toggle {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--ap-border);
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--ap-label);
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+
+.md-typeset .ap-animation-toggle:hover {
+  color: var(--ap-network);
+  border-color: var(--ap-network);
+}
+
+.md-typeset .ap-animation-toggle:focus-visible {
+  outline: 2px solid var(--ap-network);
+  outline-offset: 3px;
+}
+
+/* Keep the graphic static unless animation is enabled. */
+
+.ap-network:not(.ap-playing) .ap-signals {
+  visibility: hidden;
+}
+
+/* Accessibility */
+
+@media (max-width: 480px) {
+  .md-typeset .ap-hero {
+    padding: 1.25rem 0.75rem;
+  }
+}
