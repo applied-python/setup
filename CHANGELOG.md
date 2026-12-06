@@ -89,11 +89,12 @@ uvx --with packaging validate-pyproject pyproject.toml
 
 # Recommended, requires Node.js
 npx markdownlint-cli2 --fix
+```
 
-# if Windows, get situated
-./sit.ps1
-
-# OR if Mac or Linux
+```shell
+# Get situated, if Windows
+.\sit.ps1
+# Get situated, if Mac/linux
 bash sit.sh
 ```
 

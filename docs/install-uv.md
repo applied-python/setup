@@ -17,6 +17,8 @@ in the project's **.venv** folder, so projects never interfere with each other.
 
     uv installs the right Python version for each project automatically.
     A Python you installed earlier can stay; uv keeps projects separate from it.
+    One exception: Windows computers with Smart App Control turned on
+    (checked at the end of this page).
 
 <details markdown>
 <summary>Why uv instead of pip and venv?</summary>
@@ -83,3 +85,21 @@ uv --version
 ```
 
 - [ ] A version number appears.
+
+<div class="ap-os" data-os="windows" markdown>
+
+## Check Smart App Control
+
+Windows **Smart App Control** blocks the Python that uv downloads.
+The project guides show this command before every Python command.
+Run it now to see whether it applies to this computer.
+
+</div>
+
+--8<-- "windows-sac-guard.md"
+
+<div class="ap-os" data-os="windows" markdown>
+
+- [ ] No message printed, or Python from python.org is installed.
+
+</div>

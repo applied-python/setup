@@ -340,6 +340,20 @@ html[data-ap-os="linux"] .ap-os:not([data-os~="linux"]) {
   font-weight: 600;
 }
 
+/* A list item with a description: link and description stretch together. */
+.md-typeset .ap-setup-progress ol > li > .ap-item {
+  flex: 1;
+  font-weight: 600;
+}
+
+.md-typeset .ap-setup-progress .ap-desc {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--ap-muted);
+}
+
 .md-typeset .ap-time {
   flex: none;
   font-size: 0.7rem;

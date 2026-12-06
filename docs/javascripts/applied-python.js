@@ -157,7 +157,8 @@ function initializeSetupProgress() {
     const counter = container.querySelector(".ap-progress-count");
     const progress = container.querySelector("progress");
 
-    const storageKey = "applied-python:setup:progress";
+    // WHY: Each site and list keeps its own progress (same origin on GitHub Pages).
+    const storageKey = `applied-python:${container.dataset.progressKey || "setup"}:progress`;
 
     let saved = {};
 
