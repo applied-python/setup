@@ -65,6 +65,15 @@ list of organizations.
 assertion.repository_owner in ['denisecase', 'applied-python'] && ...
 ```
 
+For [Google Cloud Service Accounts](https://console.cloud.google.com/iam-admin/serviceaccounts/)
+(e.g. `ga4-reader`), view
+**Permissions** and `Principals with access to this service account`.
+Add a `Workload Identity User` for each repo, something like this:
+
+```text
+principalSet://iam.googleapis.com/projects/<projectid>/locations/global/workloadIdentityPools/github-actions/attribute.repository/applied-python/<repo>
+```
+
 ## Google Analytics Links
 
 - [analytics](https://developers.google.com/analytics) - learn
