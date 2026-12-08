@@ -45,6 +45,26 @@ New Organization Variable:
 | `GA4_SERVICE_ACCOUNT`            | `ga4-reader@github-pages-analytics.iam.gserviceaccount.com`                                     |
 | `GCP_WORKLOAD_IDENTITY_PROVIDER` | `projects/1042347948420/locations/global/workloadIdentityPools/github-actions/providers/github` |
 
+### Option: Configuring Multiple Organizations
+
+If owner has multiple organizations, Open
+[Google Cloud / Services](https://console.cloud.google.com/iam-admin/serviceaccounts).
+See something like:
+
+```text
+Providers
+Status
+ GitHub Actions github-actions 1
+ GitHub Actions github OIDC   with add provider or + create pool? EDIT
+```
+
+Click Edit and for Attribute conditions, try something like this with the
+list of organizations.
+
+```text
+assertion.repository_owner in ['denisecase', 'applied-python'] && ...
+```
+
 ## Google Analytics Links
 
 - [analytics](https://developers.google.com/analytics) - learn
