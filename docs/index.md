@@ -74,8 +74,8 @@ for code. -->
 <div class="ap-hero-text">
   <p class="ap-kicker">Applied Python</p>
   <h1>Get ready.</h1>
-  <p class="ap-lede">PAVE the way.
-  Do this once per computer.</p>
+  <p class="ap-lede">PAVE the way for EPIC projects.</p>
+  <p class="ap-lede">Once per computer; takes about an hour.</p>
 </div>
 
 <button type="button" class="ap-animation-toggle" hidden>Pause animation</button>
@@ -109,7 +109,7 @@ Use **Clear all** to start over, for example on a new computer.
 3. [Show file extensions and hidden files](view-hidden-files-and-extensions.md)
    <span class="ap-time">5 min</span>
 
-### Install Just Three Tools
+### Install Three Tools
 
 4. [Install Git](install-git.md) <span class="ap-time">10 min</span>
 5. [Install VS Code](install-vscode.md) <span class="ap-time">10 min</span>
