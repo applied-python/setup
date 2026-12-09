@@ -16,10 +16,10 @@ name: Docs Deploy (Zensical + GA + AI)
 
 on: # zizmor: ignore[dangerous-triggers] guarded main-branch deployment chain
   workflow_run:
-    workflows: ["Docs Deploy (Zensical)"]
+    workflows: ["CI (Python + Zensical)"]
     types: [completed]
     branches: [main]
-    # WHY: Run after the standard Zensical deployment, so this site replaces it.
+    # WHY: Run after the workflow named above.
     # OBS: The workflow name must match the displayed Actions name exactly.
 
   schedule:
