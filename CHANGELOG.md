@@ -13,6 +13,22 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.2.0] - 2026-12-06
+
+### Added
+
+- Added install scripts.
+
+### Changed
+
+- Uses $HOME/Repos instead of C:/Repos or ~/Repos for cross platform consistency.
+
+### Removed
+
+- Sbom experiments in .github/workflows.
+
+---
+
 ## [0.1.0] - 2026-12-06
 
 ### Added
@@ -70,12 +86,8 @@ uv self update
 # Recommended on Windows: Keep git current
 git update-git-for-windows
 
-git update-index --chmod=+x .github/scripts/sbom_conversion.py
-git update-index --chmod=+x .github/scripts/sbom_generate.py
-git update-index --chmod=+x .github/scripts/sbom_generation_comparison.py
-
-# Update GitHub Actions and pin all action references to immutable SHAs
-uvx gha-tools autoupdate --pin=all -s specific --write .github/workflows
+# Update GitHub Actions and pin all action references to specific vx.y.z immutable SHAs.
+uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
 
 # Then audit the resulting GitHub configuration for security findings
 uvx zizmor@latest .github/
@@ -128,7 +140,8 @@ git push origin :refs/tags/vX.Z.Y
 
 ## Links
 
-[Unreleased]: https://github.com/applied-python/setup/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/applied-python/setup/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/applied-python/setup/releases/tag/v0.2.0
 [0.1.0]: https://github.com/applied-python/setup/releases/tag/v0.1.0
 
 <!-- markdownlint-enable MD024 -->

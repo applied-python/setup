@@ -17,16 +17,16 @@ for code. -->
      xmlns="http://www.w3.org/2000/svg"
      aria-hidden="true"
      focusable="false">
-  <defs>
-    <filter id="ap-glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
+<defs>
+<filter id="ap-glow" x="-50%" y="-50%" width="200%" height="200%">
+<feGaussianBlur stdDeviation="3" result="blur"/>
+<feMerge>
+<feMergeNode in="blur"/>
+<feMergeNode in="blur"/>
+<feMergeNode in="SourceGraphic"/>
+</feMerge>
+</filter>
+</defs>
 
   <g class="ap-links">
     <path d="M440 130 L560 40 L720 60 L860 90 L1060 80 L1200 110"/>
@@ -74,7 +74,7 @@ for code. -->
 <div class="ap-hero-text">
   <p class="ap-kicker">Applied Python</p>
   <h1>Get ready.</h1>
-  <p class="ap-lede">Seven steps, about an hour.
+  <p class="ap-lede">PAVE the way.
   Do this once per computer.</p>
 </div>
 
@@ -97,14 +97,26 @@ mark a step done only after its check passes.
   <progress value="0" max="7" aria-label="Setup progress"></progress>
 </div>
 
+<!-- markdownlint-disable MD029 (ordered list rule) -->
+
+### Get Ready
+
 1. [Create a GitHub account](create-github-account.md) <span class="ap-time">10 min</span>
 2. [Create a **Repos** folder](create-repos-folder.md) <span class="ap-time">5 min</span>
 3. [Show file extensions and hidden files](view-hidden-files-and-extensions.md)
    <span class="ap-time">5 min</span>
-4. [Install and configure Git](install-git.md) <span class="ap-time">15 min</span>
+
+### Install Just Three Tools
+
+4. [Install Git](install-git.md) <span class="ap-time">10 min</span>
 5. [Install VS Code](install-vscode.md) <span class="ap-time">10 min</span>
 6. [Install **uv**](install-uv.md) <span class="ap-time">5 min</span>
-7. [Verify your setup](verify.md) <span class="ap-time">5 min</span>
+
+### Configure Your Credentials
+
+1. [Configure Git](install-git.md) <span class="ap-time">5 min</span>
+
+<!-- markdownlint-enable MD029 -->
 
 </div>
 
@@ -118,6 +130,10 @@ mark a step done only after its check passes.
   and do the work in another.
 - **Copy and paste commands** rather than retyping them.
   Every code block has a copy button in its top-right corner.
+
+## 🛈 Optional: Automate the install steps
+
+PAVE the way with an [install script](installs.md).
 
 <details markdown>
 <summary>Why these tools?</summary>

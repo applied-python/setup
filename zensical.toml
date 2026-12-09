@@ -92,11 +92,11 @@ nav = [
         { "1. Create a GitHub account" = "create-github-account.md" },
         { "2. Create a Repos folder" = "create-repos-folder.md" },
         { "3. Show file extensions and hidden files" = "view-hidden-files-and-extensions.md" },
-        { "4. Install and configure Git" = "install-git.md" },
+        { "4. Install Git" = "install-git.md" },
         { "5. Install VS Code" = "install-vscode.md" },
         { "6. Install uv" = "install-uv.md" },
+        { "7. Configure Git" = "configure-git.md" },
         { "Windows: Smart App Control" = "windows-smart-app-control.md" },
-        { "7. Verify your setup" = "verify.md" },
     ] },
 
     { "Applied Computing Foundations (optional)" = [
