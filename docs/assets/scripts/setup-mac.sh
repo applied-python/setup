@@ -1,5 +1,4 @@
 #!/bin/bash
-#!/bin/bash
 # ============================================================
 # setup-mac.sh (APPLIED-PYTHON/SETUP)
 # ============================================================
@@ -92,7 +91,7 @@ if defaults write com.apple.finder AppleShowAllFiles -bool true &&
 else
     report CHECK 3 'Could not verify hidden file settings.' view-hidden-files-and-extensions
 fi
-echo 'Reopen Finder windows to check the display. If needed, log out and back in.'
+echo 'Restart Finder to see the change: hold Option, Control-click Finder in the Dock, choose Relaunch.'
 
 printf '\nStep 4: Install Git\n'
 git_ready() {

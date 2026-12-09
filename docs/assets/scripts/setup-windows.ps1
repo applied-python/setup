@@ -150,8 +150,8 @@ foreach ($r in $results) {
 }
 try {
     $sac = (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy' -ErrorAction SilentlyContinue).VerifiedAndReputablePolicyState
-    if ($sac -in 1,2) { Write-Host "NOTE: Smart App Control may affect later projects. See ${base}install-uv/" }
-} catch { Write-Host "NOTE: For Smart App Control guidance, see ${base}install-uv/" }
+    if ($sac -in 1,2) { Write-Host "NOTE: Smart App Control may affect later projects. See ${base}windows-smart-app-control/" }
+} catch { Write-Host "NOTE: For Smart App Control guidance, see ${base}windows-smart-app-control/" }
 Write-Host "`nElapsed: $([int]((Get-Date) - $started).TotalSeconds) seconds."
 Write-Host 'Close your terminal and VS Code if open. Return to the Setup guide.'
 Write-Host "Configure Git separately: ${base}configure-git/"

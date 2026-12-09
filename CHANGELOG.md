@@ -13,19 +13,35 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
-## [0.2.0] - 2026-12-06
+## [0.2.0] - 2026-12-09
 
 ### Added
 
-- Added install scripts.
+- Install scripts.
+- `Clear all` option on the Home page checklist.
+- Install script page in site navigation.
+- OS-specific examples in Verify sections (Repos path, hidden items).
 
 ### Changed
 
 - Uses $HOME/Repos instead of C:/Repos or ~/Repos for cross platform consistency.
+- One command per code block, each with where to paste it and which key to press.
+- Verify sections open a new terminal before checking a newly installed tool.
+- Setup steps number 1 to 7 across all checklist groups.
+- Install script page and scripts agree on the Downloads location.
+- Wording works for all professional Python users.
+
+### Fixed
+
+- Home page last step links to **Configure Git**.
+- Install Git page title and text match the step (configure moved to step 7).
+- Duplicate shebang in setup-mac.sh.
+- Smart App Control links point to the Smart App Control page.
 
 ### Removed
 
 - Sbom experiments in .github/workflows.
+- git config core.editor setting.
 
 ---
 
@@ -79,38 +95,37 @@ Follow these steps exactly when creating a new release.
 
 ### Task 2. Set Up & Validate
 
+Recommended on Windows. Keep tools updated and check Markdown (requires extra tooling).
+
 ```shell
-# Recommended: Keep uv current
-uv self update
-
-# Recommended on Windows: Keep git current
 git update-git-for-windows
-
-# Update GitHub Actions and pin all action references to specific vx.y.z immutable SHAs.
-uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
-
-# Then audit the resulting GitHub configuration for security findings
-uvx zizmor@latest .github/
-# one informational/ignored and some suppressed are still fine
-
-# Validate CITATION
-uvx cffconvert --validate
-
-# Recommended, validate pyproject.toml
-uvx --with packaging validate-pyproject pyproject.toml
-
-# Recommended, requires Node.js
+uv self update
 npx markdownlint-cli2 --fix
 ```
 
+Required:
+
+1. Update GitHub Actions and pin all action references to specific vx.y.z immutable SHAs.
+2. Then audit the resulting GitHub configuration for security findings (informational/ignored and some suppressed are still fine)
+3. Validate CITATION.cff.
+4. Validate pyproject.toml.
+
 ```shell
-# Get situated, if Windows
-.\sit.ps1
-# Get situated, if Mac/linux
-bash sit.sh
+uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
+uvx zizmor@latest .github/
+uvx cffconvert --validate
+uvx --with packaging validate-pyproject pyproject.toml
 ```
 
-Recommended. Check docs. CTRL+c to quit.
+Always last. Get situated for release.
+If Mac/linux, use `bash sit.sh`.
+
+```shell
+./sit.ps1
+```
+
+Preview documentation site. Click the provided web address (http://localhost:8000).
+Hit CTRL+c to quit.
 
 ```shell
 uv run python -m zensical serve

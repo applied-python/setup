@@ -7,13 +7,15 @@ title: "7. Configure Git"
 
 <p class="ap-step">Step 7 of 7 · about 5 minutes</p>
 
-## Configure Git
+# Configure Git
 
 Git records a name and email with every change you save.
 In a public repository, anyone can see them,
 so use GitHub's private **noreply** address instead of your personal email.
 
-### Get your noreply address from GitHub
+This step needs your GitHub account (step 1) and Git (step 4).
+
+## Get your noreply address from GitHub
 
 1. Sign in to <https://github.com/>.
 2. Click your profile picture (top right), then **Settings**.
@@ -31,7 +33,7 @@ so use GitHub's private **noreply** address instead of your personal email.
 
 </details>
 
-### Tell Git who you are
+## Tell Git who you are
 
 !!! note "Choose your name"
 
@@ -41,26 +43,41 @@ so use GitHub's private **noreply** address instead of your personal email.
 
 --8<-- "new-terminal.md"
 
-<span class="ap-os" data-os="windows">Press the **Windows** key, type **PowerShell**, and press **Enter**.</span>
-<span class="ap-os" data-os="mac">Press **Cmd** + **Space**, type **Terminal**, and press **Return**.</span>
-<span class="ap-os" data-os="linux">Press **Ctrl** + **Alt** + **T**.</span>
+--8<-- "open-terminal.md"
 
-Edit each command **before** you run it:
+Run the three commands below one at a time.
 
-- Replace **Your Name** with your name or alias. Keep the quotes.
-- Replace **ID+USERNAME@users.noreply.github.com**
-  with the address you copied. Keep the quotes.
+The first two need your details. For each one:
+
+1. Click the copy button on the command, paste it into the terminal,
+   and **do not press Enter yet**.
+2. Use the **Left Arrow** key to move into the placeholder in quotes,
+   delete it with **Backspace**, and type your own value.
+   Keep the quotes.
+3. Press **Enter** (**Return** on macOS).
+
+Your name: replace **Your Name** with your name or alias.
 
 ```shell
 git config --global user.name "Your Name"
+```
+
+Your email: replace **ID+USERNAME@users.noreply.github.com**
+with the noreply address you copied.
+
+```shell
 git config --global user.email "ID+USERNAME@users.noreply.github.com"
-git config --global init.defaultBranch main
 ```
 
 <!-- markdownlint-enable MD034 -->
 
-The third command names the first branch of new projects **main**,
-matching GitHub. Run it as is.
+The last one needs no changes. Paste it and press **Enter** (**Return** on macOS).
+
+Name the first branch of new projects **main**, matching GitHub:
+
+```shell
+git config --global init.defaultBranch main
+```
 
 <details markdown class="show-me" open>
 <summary>Show me (Windows example)</summary>
@@ -71,19 +88,20 @@ matching GitHub. Run it as is.
 
 ## Verify
 
-In the same terminal, run each command:
+In the same terminal, paste each command and press **Enter** (**Return** on macOS).
 
 ```shell
-git --version
 git config --global user.name
+```
+
+```shell
 git config --global user.email
 ```
 
-- [ ] **git --version** shows a version number.
 - [ ] **user.name** shows the name you chose.
 - [ ] **user.email** ends in **users.noreply.github.com**.
 
-If the name or email is wrong, run its **git config** command again
+If a value is wrong, run its **git config** command again
 with the corrected value.
 
 <details markdown class="show-me" open>
@@ -97,7 +115,9 @@ with the corrected value.
 <summary>Later: push rejected because it would expose a private email?</summary>
 
 A commit made before this setup may still carry an old email.
-After configuring Git as above, update the most recent commit and push again:
+After configuring Git as above, in the project's terminal,
+paste this and press **Enter** (**Return** on macOS),
+then push again:
 
 ```shell
 git commit --amend --reset-author --no-edit

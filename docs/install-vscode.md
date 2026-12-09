@@ -68,10 +68,26 @@ Official instructions:
 
 1. Go to <https://code.visualstudio.com/> and download
    the **.deb** (Ubuntu, Debian) or **.rpm** (Fedora, RHEL) package.
-2. Install it. For example, on Ubuntu, in a terminal in your Downloads folder:
+2. Open a terminal (**Ctrl** + **Alt** + **T**).
+   Paste this and press **Enter** to go to your Downloads folder:
+
+    ```shell
+    cd "$HOME/Downloads"
+    ```
+
+3. Paste the command for your package and press **Enter**.
+   Enter your password when asked; nothing appears as you type.
+
+    Ubuntu, Debian (**.deb**):
 
     ```shell
     sudo apt install ./code_*.deb
+    ```
+
+    Fedora, RHEL (**.rpm**):
+
+    ```shell
+    sudo dnf install ./code-*.rpm
     ```
 
     Answer **Yes** if asked to add Microsoft's repository;
@@ -82,41 +98,39 @@ Other distributions and Snap: <https://code.visualstudio.com/docs/setup/linux>
 
 </div>
 
-## Make VS Code Git's editor
-
-Git sometimes opens an editor, for example to write a commit message.
-Make it open VS Code, not a terminal editor that is hard to exit.
+## Verify
 
 --8<-- "new-terminal.md"
 
 --8<-- "open-terminal.md"
 
-Run:
-
-```shell
-git config --global core.editor "code --wait"
-```
-
-## Verify
-
-In the same terminal:
+Paste this and press **Enter** (**Return** on macOS):
 
 ```shell
 code --version
 ```
 
 - [ ] A version number appears.
-- [ ] Running **code .** opens VS Code. Close it when done.
+
+Then paste this and press **Enter** (**Return** on macOS):
+
+```shell
+code
+```
+
+- [ ] VS Code opens. Close it when done.
 
 <span class="ap-os" data-os="mac">If **code** is not found, repeat **Add the code command** above,
 then open a new terminal.</span>
 <span class="ap-os" data-os="windows">If **code** is not found, close all terminals and try again.
 If it still fails, restart Windows.</span>
+<span class="ap-os" data-os="linux">If **code** is not found, open a new terminal and try again.
+If it still fails, see <https://code.visualstudio.com/docs/setup/linux>.</span>
 
 <details markdown>
 <summary>Optional: recommended extensions</summary>
 
-Projects in this course recommend their extensions automatically:
+Many projects recommend their extensions automatically:
 when you open one, VS Code offers to install them.
 To add them now, press
 <span class="ap-os" data-os="windows linux">**Ctrl** + **Shift** + **X**</span>

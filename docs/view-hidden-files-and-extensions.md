@@ -75,9 +75,13 @@ In File Explorer, open the **View** tab on the ribbon and check
 
 ## Verify
 
-- [ ] Files in your Downloads folder show extensions, such as **.pdf**.
-- [ ] Hidden items are visible.
-  You will see folders such as **.venv** in your projects later.
+- [ ] Files in your **Downloads** folder show extensions, such as **.pdf**.
+- [ ] Your home folder shows hidden items (they may look faded), such as
+  <span class="ap-os" data-os="windows">**AppData**
+  (in File Explorer, click the address bar, type **%USERPROFILE%**, and press **Enter**)</span>
+  <span class="ap-os" data-os="mac">**.Trash** or **.zsh_history**
+  (press **Cmd** + **Shift** + **H** in Finder to open your home folder)</span>
+  <span class="ap-os" data-os="linux">**.bashrc** or **.profile**</span>.
 
 <details markdown>
 <summary>Why?</summary>

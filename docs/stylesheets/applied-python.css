@@ -277,6 +277,8 @@ html[data-ap-os="linux"] .ap-os:not([data-os~="linux"]) {
 
 .ap-setup-progress {
   --ap-progress-color: var(--ap-accent);
+  /* WHY: One counter across all lists, so steps number 1 to 7, not 1 to 3, 1 to 3, 1. */
+  counter-reset: ap-step;
 }
 
 [data-md-color-scheme="slate"] .ap-setup-progress {
@@ -294,6 +296,28 @@ html[data-ap-os="linux"] .ap-os:not([data-os~="linux"]) {
   font-variant-numeric: tabular-nums;
 }
 
+.ap-progress-clear {
+  float: right;
+  margin-right: 0.75rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--ap-border);
+  border-radius: 0.2rem;
+  font: inherit;
+  color: var(--ap-muted);
+  cursor: pointer;
+}
+
+.ap-progress-clear:hover:not(:disabled),
+.ap-progress-clear:focus-visible {
+  color: var(--ap-progress-color);
+  border-color: var(--ap-progress-color);
+}
+
+.ap-progress-clear:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .ap-progress-summary progress {
   display: block;
   width: 100%;
@@ -306,7 +330,6 @@ html[data-ap-os="linux"] .ap-os:not([data-os~="linux"]) {
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: ap-step;
   border-top: 1px solid var(--ap-border);
 }
 

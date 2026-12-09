@@ -3,7 +3,7 @@
 
 <div class="ap-os ap-howto" data-os="windows" markdown>
 
-**Windows: paste this first, every time.** It prevents Smart App Control
+**Windows: paste this and press Enter first, every time.** It prevents Smart App Control
 from blocking Python, and does nothing when Smart App Control is off.
 
 ```powershell

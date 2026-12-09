@@ -44,7 +44,7 @@ These commands match the official page:
 
 <div class="ap-os" data-os="windows" markdown>
 
-Paste and run:
+Paste this and press **Enter**:
 
 ```powershell
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
@@ -54,7 +54,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 
 <div class="ap-os" data-os="mac linux" markdown>
 
-Paste and run:
+Paste this and press **Enter** (**Return** on macOS):
 
 ```shell
 curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -64,7 +64,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 <div class="ap-os" data-os="linux" markdown>
 
-If **curl** is not installed, use:
+If **curl** is not installed, paste this instead and press **Enter**:
 
 ```shell
 wget -qO- https://astral.sh/uv/install.sh | sh
@@ -78,7 +78,9 @@ The installer finishes with **everything's installed!**
 
 --8<-- "new-terminal.md"
 
-Run:
+--8<-- "open-terminal.md"
+
+Paste this and press **Enter** (**Return** on macOS):
 
 ```shell
 uv --version
@@ -101,5 +103,7 @@ Run it now to see whether it applies to this computer.
 <div class="ap-os" data-os="windows" markdown>
 
 - [ ] No message printed, or Python from python.org is installed.
+
+If a message printed, follow [Windows Smart App Control](windows-smart-app-control.md).
 
 </div>

@@ -18,9 +18,8 @@ and skip to [Verify](#verify).
 <summary>Why?</summary>
 
 GitHub provides a place to store, share, and recover code projects.
-It is common in industry, so practicing with it builds work-ready skills.
-We use GitHub to submit work, collaborate,
-and keep a history of project changes over time.
+It is the industry standard for sharing work, reviewing changes,
+collaborating, and keeping a history of project changes over time.
 
 </details>
 

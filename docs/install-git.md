@@ -1,9 +1,9 @@
 ---
-title: "4. Install and configure Git"
+title: "4. Install Git"
 ---
 
-<!-- markdownlint-disable MD046 MD034 -->
-<!-- WHY: MD046: admonition bodies read as indented code. MD034: example emails are not links. -->
+<!-- markdownlint-disable MD046 -->
+<!-- WHY: MD046: admonition bodies read as indented code. -->
 
 <p class="ap-step">Step 4 of 7 · about 10 minutes</p>
 
@@ -12,8 +12,7 @@ title: "4. Install and configure Git"
 **Git** tracks changes to project files on your computer:
 what changed, when, and who changed it.
 **GitHub** stores those Git projects online.
-Git is not ready to use until you tell it your name and email,
-so this step has two parts.
+You tell Git your name and email later, in step 7.
 
 <details markdown>
 <summary>Why?</summary>
@@ -27,7 +26,7 @@ Git is used with GitHub, but they are different:
 
 </details>
 
-## Part 1. Install Git
+## Install
 
 <div class="ap-os" data-os="windows" markdown>
 
@@ -39,12 +38,12 @@ Git is used with GitHub, but they are different:
    Approve the security prompt.
 4. Click **Next** on every screen to accept the defaults,
    then click **Install** and **Finish**.
-   The defaults are correct for this course.
+   The defaults are correct.
 
 <details markdown>
 <summary>Prefer the command line? Use winget instead</summary>
 
-In PowerShell:
+In PowerShell, paste this and press **Enter**:
 
 ```powershell
 winget install --id Git.Git -e --source winget
@@ -55,7 +54,7 @@ winget install --id Git.Git -e --source winget
 <details markdown>
 <summary>Already have Git? Update it</summary>
 
-In PowerShell:
+In PowerShell, paste this and press **Enter**:
 
 ```powershell
 git update-git-for-windows
@@ -71,13 +70,13 @@ Git comes with Apple's **Command Line Developer Tools**.
 
 --8<-- "open-terminal.md"
 
-Run:
+Paste this and press **Return**:
 
 ```shell
 git --version
 ```
 
-- If a version number appears, Git is installed. Continue to Part 2.
+- If a version number appears, Git is installed. Continue to **Verify**.
 - If a window asks to install the **command line developer tools**,
   click **Install**, accept the license, and wait for it to finish
   (several minutes). Then run **git --version** again.
@@ -85,7 +84,7 @@ git --version
 <details markdown>
 <summary>No install window appeared?</summary>
 
-Run this, then follow the window that opens:
+Paste this and press **Return**, then follow the window that opens:
 
 ```shell
 xcode-select --install
@@ -103,15 +102,22 @@ Git is in every distribution's package manager.
 
 --8<-- "open-terminal.md"
 
-Run the command for your distribution:
+Paste the command for your distribution and press **Enter**.
+
+Ubuntu, Debian, Mint:
 
 ```shell
-# Ubuntu, Debian, Mint
 sudo apt update && sudo apt install git
+```
 
-# Fedora
+Fedora:
+
+```shell
 sudo dnf install git
 ```
+
+Enter your password when asked; nothing appears as you type.
+If asked to continue, press **Y**, then **Enter**.
 
 Other distributions: <https://git-scm.com/downloads/linux>
 
@@ -119,31 +125,14 @@ Other distributions: <https://git-scm.com/downloads/linux>
 
 ## Verify
 
-In the same terminal, run command:
+--8<-- "new-terminal.md"
+
+--8<-- "open-terminal.md"
+
+Paste this and press **Enter** (**Return** on macOS):
 
 ```shell
 git --version
 ```
 
 - [ ] **git --version** shows a version number.
-
-<details markdown class="show-me" open>
-<summary>Show me (Windows example)</summary>
-
-![Verifying git config in PowerShell](images/verify_git.png)
-
-</details>
-
-<details markdown>
-<summary>Later: push rejected because it would expose a private email?</summary>
-
-A commit made before this setup may still carry an old email.
-After configuring Git as above, update the most recent commit and push again:
-
-```shell
-git commit --amend --reset-author --no-edit
-```
-
-This fixes only the most recent commit.
-
-</details>

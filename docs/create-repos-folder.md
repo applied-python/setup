@@ -25,25 +25,43 @@ All later instructions assume this location.
 
 --8<-- "open-terminal.md"
 
-Run each command one at a time.
+Run these three commands one at a time.
+Paste each one, then press **Enter** (**Return** on macOS).
+The same commands work on Windows, macOS, and Linux.
+
+Create the folder:
 
 ```shell
 mkdir "$HOME/Repos"
-cd "$HOME/Repos"
-pwd
 ```
 
 If **mkdir** reports that the folder already exists, that is fine.
 
+Go into the folder:
+
+```shell
+cd "$HOME/Repos"
+```
+
+Show the folder you are in:
+
+```shell
+pwd
+```
+
 ## Verify
 
-- [ ] **pwd** shows the **Repos** folder in your home directory.
-- [ ] The folder is not inside a synced location.
+- [ ] **pwd** shows **Repos** directly inside your home folder, such as
+  <span class="ap-os" data-os="windows">**C:\Users\yourname\Repos**</span>
+  <span class="ap-os" data-os="mac">**/Users/yourname/Repos**</span>
+  <span class="ap-os" data-os="linux">**/home/yourname/Repos**</span>.
+- [ ] The path does not include **OneDrive**, **iCloud**, **Dropbox**,
+  **Desktop**, or **Documents**.
 
 <details markdown>
 <summary>Optional: organize with subfolders</summary>
 
-Subfolders by course or topic are fine,
+Subfolders by topic or organization are fine,
 such as **Repos/datafun** or **Repos/streaming**.
 Clone each project into the subfolder that fits.
 

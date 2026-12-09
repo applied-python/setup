@@ -2,12 +2,18 @@
 title: "Install Script"
 ---
 
-<p class="ap-step">PAVE the way by automating some tasks.</p>
+<p class="ap-step">Optional · PAVE the way by automating steps 2 to 6</p>
 
 # Install Script
 
-Optionally, use a install script to complete the install steps
-in the [Setup guide](index.md).
+An install script can do steps 2 to 6 of the [Setup guide](index.md) for you:
+
+- 2: create the **Repos** folder
+- 3: show file extensions and hidden files
+- 4 to 6: install Git, VS Code, and uv (tools already installed are left as they are)
+
+Steps 1 (GitHub account) and 7 (Configure Git) are always done by hand.
+The script is safe to run again.
 
 ## Download
 
@@ -31,40 +37,46 @@ Download the install script for your operating system.
 
 </div>
 
-If your browser displays the script instead of downloading it,
-right-click the link and select **Save link as**.
+If your browser shows the script instead of downloading it,
+right-click the link and choose **Save link as**
+(**Download Linked File** in Safari).
 
-The commands below assume you saved the script in your new **$HOME/Repos** folder.
-If you saved it elsewhere, use its actual path.
+Save it in your **Downloads** folder, the usual default.
+The commands below assume that location.
 
 Only run scripts from sources you trust.
 Review the downloaded script before running it.
 
 ## P: Permission
 
+--8<-- "open-terminal.md"
+
+Do not open the terminal as administrator, and do not use **sudo**.
+Individual installers ask for approval when they need it.
+
 <div class="ap-os" data-os="windows" markdown>
 
-Open PowerShell (not as administrator).
+Paste each command and press **Enter**.
 
-Run each command:
+Allow scripts in this PowerShell window only:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
-Unblock-File -LiteralPath "$HOME/Downloads/setup-windows.ps1"
 ```
 
-If asked to confirm, enter **Y** and press **Enter**.
+If asked to confirm, type **Y** and press **Enter**.
 
-The first command sets script execution permissions for this terminal session.
-The second unblocks the downloaded script.
+Unblock the downloaded script:
+
+```powershell
+Unblock-File -LiteralPath "$HOME/Downloads/setup-windows.ps1"
+```
 
 </div>
 
 <div class="ap-os" data-os="mac" markdown>
 
-Open Terminal.
-
-Run:
+Paste this and press **Return** to make the script runnable:
 
 ```shell
 chmod u+x "$HOME/Downloads/setup-mac.sh"
@@ -74,9 +86,7 @@ chmod u+x "$HOME/Downloads/setup-mac.sh"
 
 <div class="ap-os" data-os="linux" markdown>
 
-Open your terminal.
-
-Run:
+Paste this and press **Enter** to make the script runnable:
 
 ```shell
 chmod u+x "$HOME/Downloads/setup-linux.sh"
@@ -84,15 +94,12 @@ chmod u+x "$HOME/Downloads/setup-linux.sh"
 
 </div>
 
-Individual installers may request administrator approval.
-Do not run the entire script as administrator.
-
 If your computer's security policies prevent installation,
 contact your IT administrator.
 
 ## A: Act
 
-In the same terminal, run:
+In the same terminal, paste this and press **Enter** (**Return** on macOS):
 
 <div class="ap-os" data-os="windows" markdown>
 
@@ -118,44 +125,29 @@ In the same terminal, run:
 
 </div>
 
-Follow the prompts and keep the terminal open
-until the script finishes.
+Follow the prompts and keep the terminal open until the script finishes.
+If asked for your computer password, type it and press **Enter** (**Return** on macOS);
+nothing appears as you type.
 
 ## V: Verify
 
-Review the verification results displayed by the script.
+The script ends with **SETUP RESULTS**, one line per step:
 
-If any check fails or requires manual verification,
-follow the corresponding instructions in the [Setup guide](index.md).
+- **PASS**: done. Check that step off on the [Setup guide](index.md) checklist.
+- **CHECK**: open the link printed below it and do that step's **Verify** section.
 
-Mark each successfully verified step as done.
+Step 3 always shows **CHECK**:
+the script changes the settings, but only you can confirm what your file manager shows.
 
 ## E: Exit
 
-Close your terminal and VS Code if open.
-
-<div class="ap-os" data-os="windows" markdown>
-
-Close all PowerShell and Windows Terminal windows.
-
-</div>
-
-<div class="ap-os" data-os="mac" markdown>
-
-Quit Terminal using **Cmd + Q**.
-
-</div>
-
-<div class="ap-os" data-os="linux" markdown>
-
-Close all terminal windows.
-
-</div>
-
-Closing the terminal ends session-specific execution permissions.
-A new terminal can pick up updated environment settings.
+Close all terminal windows and VS Code if open
+(on macOS, quit Terminal with **Cmd** + **Q**).
+New terminals see the newly installed tools,
+and the Windows script permission ends.
 
 ## Finish your setup
 
-Return to the [Setup guide](index.md)
-and complete the remaining instructions.
+Return to the [Setup guide](index.md),
+finish any step marked **CHECK**,
+then do step 7, [Configure Git](configure-git.md).

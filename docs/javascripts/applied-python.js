@@ -3,7 +3,7 @@
    - OS picker: guesses the reader's OS, lets them change it,
      remembers the choice, and hides other OS instructions.
    - Network animation pause/play.
-   - Setup progress checkboxes on the home page.
+   - Setup progress checkboxes on the home page, with Clear all.
    ============================================================ */
 
 /* === Operating system === */
@@ -156,6 +156,7 @@ function initializeSetupProgress() {
     const summary = container.querySelector(".ap-progress-summary");
     const counter = container.querySelector(".ap-progress-count");
     const progress = container.querySelector("progress");
+    const clearButton = container.querySelector(".ap-progress-clear");
 
     // WHY: Each site and list keeps its own progress (same origin on GitHub Pages).
     const storageKey = `applied-python:${container.dataset.progressKey || "setup"}:progress`;
@@ -197,6 +198,7 @@ function initializeSetupProgress() {
         progress.value = completed;
 
         container.classList.toggle("ap-all-complete", completed === steps.length);
+        if (clearButton) clearButton.disabled = completed === 0;
 
         try {
             localStorage.setItem(storageKey, JSON.stringify(state));
@@ -204,6 +206,16 @@ function initializeSetupProgress() {
             // Storage may be unavailable.
         }
     }
+
+    // WHY: Start over, for example on a new computer. Asks first to prevent accidents.
+    clearButton?.addEventListener("click", () => {
+        if (!checkboxes.some((checkbox) => checkbox.checked)) return;
+        if (!window.confirm("Clear all check marks?")) return;
+        checkboxes.forEach((checkbox) => {
+            checkbox.checked = false;
+        });
+        updateProgress();
+    });
 
     container.dataset.initialized = "true";
     summary.hidden = false;

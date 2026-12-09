@@ -88,6 +88,8 @@ for code. -->
 
 Work in order. Each step ends with a check;
 mark a step done only after its check passes.
+Check marks are saved in this browser only.
+Use **Clear all** to start over, for example on a new computer.
 
 <div class="ap-setup-progress" markdown="1">
 
@@ -95,6 +97,7 @@ mark a step done only after its check passes.
   <strong>Your progress</strong>
   <span class="ap-progress-count" aria-live="polite">0/7</span>
   <progress value="0" max="7" aria-label="Setup progress"></progress>
+  <button type="button" class="ap-progress-clear">Clear all</button>
 </div>
 
 <!-- markdownlint-disable MD029 (ordered list rule) -->
@@ -114,7 +117,7 @@ mark a step done only after its check passes.
 
 ### Configure Your Credentials
 
-1. [Configure Git](install-git.md) <span class="ap-time">5 min</span>
+7. [Configure Git](configure-git.md) <span class="ap-time">5 min</span>
 
 <!-- markdownlint-enable MD029 -->
 
@@ -131,9 +134,11 @@ mark a step done only after its check passes.
 - **Copy and paste commands** rather than retyping them.
   Every code block has a copy button in its top-right corner.
 
-## 🛈 Optional: Automate the install steps
+## 🛈 Optional: Automate steps 2 to 6
 
-PAVE the way with an [install script](installs.md).
+An [install script](installs.md) creates the **Repos** folder,
+shows file extensions and hidden files, and installs Git, VS Code, and uv.
+Steps 1 and 7 are always done by hand.
 
 <details markdown>
 <summary>Why these tools?</summary>
@@ -152,6 +157,6 @@ Organized local folders and careful setup prevent most problems later.
 <summary>New to terminals, files and folders, or Git?</summary>
 
 Read [Applied Computing Foundations](foundations/index.md) first.
-It makes every step below easier.
+It makes every step above easier.
 
 </details>

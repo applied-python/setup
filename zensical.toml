@@ -96,6 +96,7 @@ nav = [
         { "5. Install VS Code" = "install-vscode.md" },
         { "6. Install uv" = "install-uv.md" },
         { "7. Configure Git" = "configure-git.md" },
+        { "Optional: Install script" = "installs.md" },
         { "Windows: Smart App Control" = "windows-smart-app-control.md" },
     ] },
 
