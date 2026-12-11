@@ -60,7 +60,16 @@ report() {
         needs_check=1
     fi
 }
+
 version() { "$1" --version 2>/dev/null | sed -n '1p'; }
+
+pause_for_review() {
+    if [ -t 0 ]; then
+        printf '\n'
+        read -r -p 'Press Enter/Return when you have finished reviewing the results: ' answer
+    fi
+}
+
 download() {
     if command -v curl >/dev/null 2>&1; then
         curl --fail --location --silent --show-error --retry 2 "$1" -o "$2"
@@ -75,6 +84,7 @@ download() {
 printf 'Applied Python: optional setup, install steps\n'
 if [ "$(uname -s)" != Linux ] || [ "$(id -u)" -eq 0 ]; then
     echo 'Run this script on Linux in a regular user terminal, not with sudo.'
+    pause_for_review
     exit 1
 fi
 work=$(mktemp -d) || exit 1

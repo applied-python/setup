@@ -156,5 +156,9 @@ Write-Host "`nElapsed: $([int]((Get-Date) - $started).TotalSeconds) seconds."
 Write-Host 'Close your terminal and VS Code if open. Return to the Setup guide.'
 Write-Host "Configure Git separately: ${base}configure-git/"
 Write-Host $base
+
+Write-Host ''
+Read-Host 'Press Enter when you have finished reviewing the results' | Out-Null
+
 if ($results | Where-Object Status -ne 'PASS') { exit 1 }
 exit 0
