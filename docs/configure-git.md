@@ -15,7 +15,7 @@ so use GitHub's private **noreply** address instead of your personal email.
 
 This step needs your GitHub account (step 1) and Git (step 4).
 
-## Get your noreply address from GitHub
+## Get Your noreply Address from GitHub
 
 1. Sign in to <https://github.com/>.
 2. Click your profile picture (top right), then **Settings**.
@@ -33,19 +33,21 @@ This step needs your GitHub account (step 1) and Git (step 4).
 
 </details>
 
-## Tell Git who you are
+## Configure Your Credentials
 
-!!! note "Choose your name"
+Now you just need to tell Git who you are.
 
-    The name (or alias) is publicly attached to everything you push.
-    GitHub is part of my professional portfolio, so I use "Denise Case".
-    You are never required to use your real name.
+!!! note "Choose your user.name"
+
+    The user.name (or alias) is publicly attached to everything you push.
+    If your GitHub is part of your professional portfolio, you can use your name (e.g., "Denise Case").
+    You are **never** required to use your real name.
 
 --8<-- "new-terminal.md"
 
 --8<-- "open-terminal.md"
 
-Run the three commands below one at a time.
+Run the commands below one at a time.
 
 The first two need your details. For each one:
 
@@ -56,14 +58,14 @@ The first two need your details. For each one:
    Keep the quotes.
 3. Press **Enter** (**Return** on macOS).
 
-Your name: replace **Your Name** with your name or alias.
+Your name: replace **Your Name** with your name or alias in the command below:
 
 ```shell
 git config --global user.name "Your Name"
 ```
 
 Your email: replace **ID+USERNAME@users.noreply.github.com**
-with the noreply address you copied.
+with the noreply address you copied in the command below:
 
 ```shell
 git config --global user.email "ID+USERNAME@users.noreply.github.com"
@@ -71,9 +73,10 @@ git config --global user.email "ID+USERNAME@users.noreply.github.com"
 
 <!-- markdownlint-enable MD034 -->
 
-The last one needs no changes. Paste it and press **Enter** (**Return** on macOS).
-
-Name the first branch of new projects **main**, matching GitHub:
+The last one needs no changes.
+Just paste it and press **Enter** (**Return** on macOS).
+It tells any new projects to use a default branch named **main**,
+to match GitHub:
 
 ```shell
 git config --global init.defaultBranch main
@@ -108,21 +111,5 @@ with the corrected value.
 <summary>Show me (Windows example)</summary>
 
 ![Verifying git config in PowerShell](images/verify_git.png)
-
-</details>
-
-<details markdown>
-<summary>Later: push rejected because it would expose a private email?</summary>
-
-A commit made before this setup may still carry an old email.
-After configuring Git as above, in the project's terminal,
-paste this and press **Enter** (**Return** on macOS),
-then push again:
-
-```shell
-git commit --amend --reset-author --no-edit
-```
-
-This fixes only the most recent commit.
 
 </details>

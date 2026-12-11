@@ -73,8 +73,8 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   - **MAJOR** - breaking changes
   - **MINOR** - backward-compatible
   - **PATCH** - fixes, documentation, tooling
-- Versions are driven by git tags. Tag `vX.Y.Z` to release.
-- Docs are deployed per version tag and aliased to **latest**.
+- Versions are driven by git tags.
+- Tag `vX.Y.Z` to release.
 
 ## One-Time Repository Configuration
 
@@ -100,21 +100,20 @@ Recommended on Windows. Keep tools updated and check Markdown (requires extra to
 ```shell
 git update-git-for-windows
 uv self update
+uvx pup-clean@latest
+uvx pup-clean@latest --delete
 npx markdownlint-cli2 --fix
 ```
 
-Required:
-
-1. Update GitHub Actions and pin all action references to specific vx.y.z immutable SHAs.
-2. Then audit the resulting GitHub configuration for security findings (informational/ignored and some suppressed are still fine)
-3. Validate CITATION.cff.
-4. Validate pyproject.toml.
+Required. Update GitHub Actions and
+pin all action references to specific vx.y.z SHAs.
+Then audit the resulting GitHub configuration
+for security findings.
+Informational/ignored and some suppressed are fine.
 
 ```shell
 uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
 uvx zizmor@latest .github/
-uvx cffconvert --validate
-uvx --with packaging validate-pyproject pyproject.toml
 ```
 
 Always last. Get situated for release.
@@ -122,6 +121,8 @@ If Mac/linux, use `bash sit.sh`.
 
 ```shell
 ./sit.ps1
+uvx cffconvert --validate
+uvx --with packaging validate-pyproject pyproject.toml
 ```
 
 Preview documentation site. Click the provided web address (http://localhost:8000).

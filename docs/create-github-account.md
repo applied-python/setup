@@ -35,29 +35,22 @@ collaborating, and keeping a history of project changes over time.
    **github.com/your-username/project**.
 5. Open the verification email from GitHub and enter the code.
 
-## Turn on two-factor authentication
+## Secure your account
 
-GitHub requires **two-factor authentication** (2FA):
-signing in takes your password **and** a code from another device.
+GitHub requires people who contribute code to use
+**two-factor authentication (2FA)** to protect their accounts.
 
-1. When prompted (or from **Settings > Password and authentication**),
-   choose a 2FA method:
-    - **Authenticator app** (recommended), such as
-      Google Authenticator or Microsoft Authenticator.
-    - **Text message (SMS)**, if you do not use an authenticator app.
-2. Follow GitHub's prompts to scan the QR code or enter the code.
-3. **Save the recovery codes.**
-   Download them and store them somewhere safe, such as a password manager.
-   They are the only way back in if you lose your phone.
+1. Follow GitHub's official
+   [2FA setup guide](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
+2. Use an authenticator app if possible.
+3. **Save your recovery codes** somewhere safe,
+   such as a password manager.
 
-<p class="ap-icons">
-<img src="images/google_authenticator_app_icon.png" alt="Google Authenticator app icon" width="40">
-<img src="images/microsoft_authenticator_app_icon.png" alt="Microsoft Authenticator app icon" width="40">
-</p>
+Recovery codes can help you regain access if you lose your phone.
 
 ## Verify
 
 - [ ] You can sign in at <https://github.com/>.
 - [ ] Clicking your profile picture (top right) > **Your profile**
-  shows your username.
+      shows your username.
 - [ ] Your recovery codes are saved somewhere you can find them.

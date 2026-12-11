@@ -109,7 +109,7 @@ Use **Clear all** to start over, for example on a new computer.
 3. [Show file extensions and hidden files](view-hidden-files-and-extensions.md)
    <span class="ap-time">5 min</span>
 
-### Install Three Tools
+### Install Just 3 Tools
 
 4. [Install Git](install-git.md) <span class="ap-time">10 min</span>
 5. [Install VS Code](install-vscode.md) <span class="ap-time">10 min</span>
@@ -123,7 +123,7 @@ Use **Clear all** to start over, for example on a new computer.
 
 </div>
 
-## Before you start
+## Before You Start
 
 - **Use a computer you can install software on.**
   Work-managed computers often block installers.
@@ -134,7 +134,7 @@ Use **Clear all** to start over, for example on a new computer.
 - **Copy and paste commands** rather than retyping them.
   Every code block has a copy button in its top-right corner.
 
-## 🛈 Optional: Automate steps 2 to 6
+## 🛈 Optional: Automate Steps 2 to 6
 
 An [install script](installs.md) creates the **Repos** folder,
 shows file extensions and hidden files, and installs Git, VS Code, and uv.

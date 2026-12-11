@@ -3,7 +3,7 @@
 This repository contains public educational documentation and
 supporting professional analytics project files.
 
-## Reporting security issues
+## Reporting Security Issues
 
 Do not report security issues by opening a public issue if the report includes:
 
@@ -17,7 +17,7 @@ Do not report security issues by opening a public issue if the report includes:
 
 Instead, contact the repository maintainer directly.
 
-## What to report
+## What to Report
 
 Please report:
 
@@ -37,7 +37,7 @@ Do not add or expose any private data, real credentials,
 protected personal information,
 or sensitive operational details.
 
-## AI-assisted work
+## AI-assisted Work
 
 AI tools may help draft or review changes,
 but they must not be used to publish

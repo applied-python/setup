@@ -6,12 +6,12 @@ This repository is central infrastructure.
 Changes should make the instructions clearer,
 more accurate, easier to follow, or easier to maintain.
 
-## Before changing content
+## Before Changing Content
 
 Review the relevant instructions in `README.md`.
 For release and versioning expectations, use `CHANGELOG.md`.
 
-## Contribution expectations
+## Contribution Expectations
 
 Contributions should:
 
@@ -23,7 +23,7 @@ Contributions should:
 - keep generated files and source files clearly separated;
 - pass configured checks before committing.
 
-## AI-assisted contributions
+## AI-assisted Contributions
 
 AI tools may be used to draft, review, or improve changes.
 The human contributor remains responsible for the submitted work, including:
@@ -36,7 +36,7 @@ The human contributor remains responsible for the submitted work, including:
 
 AI assistance does not replace human review.
 
-## Local checks
+## Run Checks
 
 Run the repository checks before committing:
 

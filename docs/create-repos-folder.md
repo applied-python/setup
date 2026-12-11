@@ -7,10 +7,12 @@ title: "2. Create a Repos folder"
 
 <p class="ap-step">Step 2 of 7 · about 5 minutes</p>
 
-# Create a Repos folder
+# Create a Repos Folder for Projects
 
 Create one folder named **Repos** in your home directory.
-All later instructions assume this location.
+This provides a common place to store your professional Python projects.
+
+All later instructions will assume this location.
 
 !!! warning "Two rules"
 
@@ -21,7 +23,7 @@ All later instructions assume this location.
       and syncing it causes slowdowns and file errors.
       GitHub stores your pushed project files.
 
-## Create the folder
+## Create the Folder
 
 --8<-- "open-terminal.md"
 
@@ -43,7 +45,7 @@ Go into the folder:
 cd "$HOME/Repos"
 ```
 
-Show the folder you are in:
+Show the folder you are in by running the print-working-directory command (pwd):
 
 ```shell
 pwd
@@ -51,7 +53,7 @@ pwd
 
 ## Verify
 
-- [ ] **pwd** shows **Repos** directly inside your home folder, such as
+- [ ] **pwd** shows your **Repos** location inside your home folder, such as
   <span class="ap-os" data-os="windows">**C:\Users\yourname\Repos**</span>
   <span class="ap-os" data-os="mac">**/Users/yourname/Repos**</span>
   <span class="ap-os" data-os="linux">**/home/yourname/Repos**</span>.
@@ -61,7 +63,8 @@ pwd
 <details markdown>
 <summary>Optional: organize with subfolders</summary>
 
-Subfolders by topic or organization are fine,
+Once you've done this a few times,
+it's fine to create subfolders by topic or organization,
 such as **Repos/datafun** or **Repos/streaming**.
 Clone each project into the subfolder that fits.
 
