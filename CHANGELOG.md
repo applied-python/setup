@@ -13,7 +13,7 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
-## [0.2.0] - 2026-12-09
+## [0.2.0] - 2026-12-11
 
 ### Added
 
@@ -24,6 +24,7 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Changed
 
+- GitHub 2FA streamlined
 - Uses $HOME/Repos instead of C:/Repos or ~/Repos for cross platform consistency.
 - One command per code block, each with where to paste it and which key to press.
 - Verify sections open a new terminal before checking a newly installed tool.
@@ -156,7 +157,7 @@ git push origin :refs/tags/vX.Z.Y
 
 ## Links
 
-[Unreleased]: https://github.com/applied-python/setup/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/applied-python/setup/compare/v0.3.0...HEAD
 [0.2.0]: https://github.com/applied-python/setup/releases/tag/v0.2.0
 [0.1.0]: https://github.com/applied-python/setup/releases/tag/v0.1.0
 
