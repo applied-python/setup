@@ -9,28 +9,26 @@ title: "6. Install uv"
 
 # Install uv
 
-**uv** installs Python and the packages each project needs.
-It reads a project's **pyproject.toml** and builds a private environment
-in the project's **.venv** folder, so projects never interfere with each other.
+**uv** installs and manages Python.
+In this step, install only uv.
 
 !!! note "Do not install Python separately"
 
-    uv installs the right Python version for each project automatically.
-    A Python you installed earlier can stay; uv keeps projects separate from it.
-    One exception: Windows computers with Smart App Control turned on
-    (checked at the end of this page).
+    uv will install Python later, when you need it.
+    A Python you installed earlier can stay.
 
 <details markdown>
-<summary>Why uv instead of pip and venv?</summary>
+<summary>Why not pip?</summary>
 
-Older Python projects used **pip** to install packages and **venv** to create
-the **.venv** environment. We use **uv** because it:
+**pip** is an older tool for installing Python packages.
+We use **uv** because it:
 
 - is fast
 - uses the same commands on Windows, macOS, and Linux
-- creates and updates the project's **.venv** environment
-- installs and manages the project's Python version
+- installs and manages Python
 - replaces several separate setup tools with one
+
+--8<-- "learn-more.md"
 
 </details>
 
@@ -87,23 +85,3 @@ uv --version
 ```
 
 - [ ] A version number appears.
-
-<div class="ap-os" data-os="windows" markdown>
-
-## Check Smart App Control
-
-Windows **Smart App Control** blocks the Python that uv downloads.
-The project guides show this command before every Python command.
-Run it now to see whether it applies to this computer.
-
-</div>
-
---8<-- "windows-sac-guard.md"
-
-<div class="ap-os" data-os="windows" markdown>
-
-- [ ] No message printed, or Python from python.org is installed.
-
-If a message printed, follow [Windows Smart App Control](windows-smart-app-control.md).
-
-</div>

@@ -9,7 +9,7 @@ title: "4. Install Git"
 
 # Install Git
 
-**Git** tracks changes to project files on your computer:
+**Git** tracks changes to files on your computer:
 what changed, when, and who changed it.
 **GitHub** stores those Git projects online.
 You tell Git your name and email later, in step 7.
@@ -30,20 +30,36 @@ Git is used with GitHub, but they are different:
 
 <div class="ap-os" data-os="windows" markdown>
 
-1. Go to <https://git-scm.com/downloads/win>.
-2. Under **Standalone Installer**, download
-   **Git for Windows/x64 Setup**
-   (or **ARM64** on an ARM laptop, such as Snapdragon).
-3. Open the downloaded file from your Downloads folder.
+--8<-- "open-terminal.md"
+
+Check whether Git is already installed.
+Paste this and press **Enter**:
+
+```powershell
+git --version
+```
+
+If a Git version number appears, continue to **Verify**.
+If PowerShell reports that Git is not recognized,
+follow the installation instructions below.
+
+1. Open Windows **Settings > System > About**.
+   Under **Device specifications**, find **System type**.
+2. Go to <https://git-scm.com/downloads/win>.
+3. Under **Standalone Installer**, download the installer that matches your processor:
+   - **x64-based processor**: Git for Windows/x64 Setup.
+   - **ARM-based processor**: Git for Windows/ARM64 Setup.
+4. Open the downloaded installer from your **Downloads** folder.
    Approve the security prompt.
-4. Click **Next** on every screen to accept the defaults,
+5. Click **Next** on each setup screen to accept the defaults,
    then click **Install** and **Finish**.
-   The defaults are correct.
 
 <details markdown>
 <summary>Prefer the command line? Use winget instead</summary>
 
-In PowerShell, paste this and press **Enter**:
+--8<-- "open-terminal.md"
+
+Paste this and press **Enter**:
 
 ```powershell
 winget install --id Git.Git -e --source winget
@@ -54,7 +70,9 @@ winget install --id Git.Git -e --source winget
 <details markdown>
 <summary>Already have Git? Update it</summary>
 
-In PowerShell, paste this and press **Enter**:
+--8<-- "open-terminal.md"
+
+Paste this and press **Enter**:
 
 ```powershell
 git update-git-for-windows
@@ -102,6 +120,9 @@ Git is in every distribution's package manager.
 
 --8<-- "open-terminal.md"
 
+If you are unsure which Linux distribution you have,
+look for **About** or **System Information** in your system settings.
+
 Paste the command for your distribution and press **Enter**.
 
 Ubuntu, Debian, Mint:
@@ -136,3 +157,9 @@ git --version
 ```
 
 - [ ] **git --version** shows a version number.
+
+If Git is not recognized, restart your computer
+and repeat the verification steps above.
+
+If Git is still not recognized, ask for help.
+Include the exact error message from the terminal and a screenshot.

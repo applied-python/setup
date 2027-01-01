@@ -7,9 +7,9 @@ title: "5. Install VS Code"
 # Install VS Code
 
 **Visual Studio Code** (VS Code) is the editor you will use to open,
-edit, and run project files.
-It includes a built-in terminal, so project commands run in the same window.
-You also need the **code** command, which opens a project folder
+edit, and run files.
+It includes a built-in terminal, so commands run in the same window.
+You also need the **code** command, which opens a folder
 in VS Code from any terminal.
 
 <details markdown>
@@ -17,8 +17,8 @@ in VS Code from any terminal.
 
 VS Code is free, runs on every operating system, and is widely used
 for professional Python work.
-Its integrated terminal lets you edit and run a project in one place,
-and the **code** command makes it easy to open any project folder.
+Its integrated terminal lets you edit files and run commands in one place,
+and the **code** command makes it easy to open any folder.
 
 </details>
 
@@ -33,7 +33,11 @@ and the **code** command makes it easy to open any project folder.
    **Add to PATH** is checked (it is by default).
    This creates the **code** command.
    Optionally check both **Add "Open with Code" action** boxes.
-5. Click **Install**, then **Finish**.
+5. Click **Install**.
+6. If **Launch Visual Studio Code** is checked, uncheck it.
+   Click **Finish**.
+   If it opens by accident, feel free to look around.
+   When done exploring, close VS Code.
 
 </div>
 
@@ -41,8 +45,8 @@ and the **code** command makes it easy to open any project folder.
 
 1. Go to <https://code.visualstudio.com/> and click **Download for Mac**.
 2. Open your **Downloads** folder.
-   If the download is a **.zip**, double-click it to extract
-   **Visual Studio Code.app**.
+   Double-click the downloaded **.dmg** or **.zip** file
+   to access **Visual Studio Code.app**.
 3. **Drag Visual Studio Code.app into the Applications folder.**
    Do not run it from Downloads; updates and the **code** command
    depend on it living in Applications.
@@ -53,11 +57,14 @@ and the **code** command makes it easy to open any project folder.
 ### Add the code command
 
 macOS does not add the **code** command automatically.
+This one-time step makes it available from your terminal.
 
 1. In VS Code, press **Cmd** + **Shift** + **P** to open the Command Palette.
 2. Type **shell command**.
-3. Select **Shell Command: Install 'code' command in PATH**.
-4. Enter your Mac password if asked.
+3. Select the **Shell Command** option to install **code** in PATH.
+4. If asked to also install GitHub Copilot CLI, choose **No**.
+5. Enter your Mac password if asked.
+6. Quit VS Code completely with **Cmd** + **Q**.
 
 Official instructions:
 <https://code.visualstudio.com/docs/setup/mac#_configure-the-path-with-vs-code>
@@ -66,32 +73,49 @@ Official instructions:
 
 <div class="ap-os" data-os="linux" markdown>
 
-1. Go to <https://code.visualstudio.com/> and download
-   the **.deb** (Ubuntu, Debian) or **.rpm** (Fedora, RHEL) package.
-2. Open a terminal (**Ctrl** + **Alt** + **T**).
-   Paste this and press **Enter** to go to your Downloads folder:
+--8<-- "open-terminal.md"
 
-    ```shell
-    cd "$HOME/Downloads"
-    ```
+1. Paste this and press **Enter** to identify your processor architecture:
 
-3. Paste the command for your package and press **Enter**.
+   ```shell
+   uname -m
+   ```
+
+2. Go to <https://code.visualstudio.com/download>.
+   Select the package that matches your Linux distribution and processor:
+   - Ubuntu or Debian: **.deb**.
+   - Fedora or RHEL: **.rpm**.
+   - **x86_64**: x64.
+   - **aarch64**: ARM64.
+
+   Save the package in your **Downloads** folder.
+   If Downloads contains older VS Code installers of the same package type,
+   move those installers to another folder before continuing.
+
+   Change directory (cd into) your **Downloads** folder.
+   In the same terminal, paste this and press **Enter**:
+
+   ```shell
+   cd "$HOME/Downloads"
+   ```
+
+3. In the same terminal, paste the command for your package and press **Enter**.
    Enter your password when asked; nothing appears as you type.
 
-    Ubuntu, Debian (**.deb**):
+   Ubuntu, Debian (**.deb**):
 
-    ```shell
-    sudo apt install ./code_*.deb
-    ```
+   ```shell
+   sudo apt install ./code_*.deb
+   ```
 
-    Fedora, RHEL (**.rpm**):
+   Fedora, RHEL (**.rpm**):
 
-    ```shell
-    sudo dnf install ./code-*.rpm
-    ```
+   ```shell
+   sudo dnf install ./code-*.rpm
+   ```
 
-    Answer **Yes** if asked to add Microsoft's repository;
-    it keeps VS Code updated.
+   Answer **Yes** if asked to add Microsoft's repository;
+   it keeps VS Code updated.
 
 The package adds the **code** command automatically.
 Other distributions and Snap: <https://code.visualstudio.com/docs/setup/linux>
@@ -112,35 +136,12 @@ code --version
 
 - [ ] A version number appears.
 
-Then paste this and press **Enter** (**Return** on macOS):
-
-```shell
-code
-```
-
-- [ ] VS Code opens. Close it when done.
+Leave VS Code closed for now.
 
 <span class="ap-os" data-os="mac">If **code** is not found, repeat **Add the code command** above,
 then open a new terminal.</span>
-<span class="ap-os" data-os="windows">If **code** is not found, close all terminals and try again.
+<span class="ap-os" data-os="windows">If **code** is not found, close all open terminal windows and VS Code,
+open PowerShell, and try again.
 If it still fails, restart Windows.</span>
 <span class="ap-os" data-os="linux">If **code** is not found, open a new terminal and try again.
 If it still fails, see <https://code.visualstudio.com/docs/setup/linux>.</span>
-
-<details markdown>
-<summary>Optional: recommended extensions</summary>
-
-Many projects recommend their extensions automatically:
-when you open one, VS Code offers to install them.
-To add them now, press
-<span class="ap-os" data-os="windows linux">**Ctrl** + **Shift** + **X**</span>
-<span class="ap-os" data-os="mac">**Cmd** + **Shift** + **X**</span>
-to open Extensions, then search and install:
-
-- **Python** (ms-python.python): run, debug, and test Python code
-- **Ruff** (charliermarsh.ruff): linting, formatting, and import cleanup
-- **ty** (astral-sh.ty): fast type checking
-
-More options: [VS Code extensions](tools/vscode/extensions.md).
-
-</details>

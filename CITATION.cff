@@ -10,7 +10,7 @@ cff-version: "1.2.0"
 message: "If you use this work, please cite it using the metadata in CITATION.cff."
 type: software
 
-title: "Applied Python Setup"
+title: "Professional Analytics Setup"
 version: "0.2.0"
 date-released: "2026-12-11"
 
@@ -20,12 +20,12 @@ authors:
     orcid: "https://orcid.org/0000-0001-6165-7389"
     affiliation: "Northwest Missouri State University, USA"
 
-repository-code: "https://github.com/applied-python/setup"
-url: "https://applied-python.github.io/setup/"
+repository-code: "https://github.com/professional-analytics/setup"
+url: "https://professional-analytics.github.io/setup/"
 license: MIT
 
 abstract: |
-  Applied Python Setup provides reusable, cross-platform guidance
+  Professional Analytics Setup provides reusable, cross-platform guidance
   for preparing a computer for professional Python projects.
   The guide covers GitHub accounts, local workspace organization,
   file visibility, installation of Git, Visual Studio Code, and uv,
@@ -35,7 +35,7 @@ abstract: |
 
 keywords:
   - python
-  - applied-python
+  - professional-analytics
   - professional-python
   - machine-setup
   - development-environment

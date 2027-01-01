@@ -45,7 +45,7 @@ authors = [{ name = "Denise Case" }]
 
 # === 3. PROJECT DISCOVERY ===
 keywords = [
-    "applied-python",
+    "professional-analytics",
     "professional-python",
     "machine-setup",
     "development-environment",
@@ -66,6 +66,7 @@ classifiers = [
     "Intended Audience :: End Users/Desktop",
     "Natural Language :: English",
     "Operating System :: OS Independent",
+    "Private :: Do Not Upload",
     "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.15",
     "Topic :: Documentation",
@@ -84,11 +85,11 @@ dependencies = [
 ]
 
 # === 5. PROJECT URLS ===
-urls.Changelog = "https://github.com/applied-python/setup/blob/main/CHANGELOG.md"
-urls.Documentation = "https://applied-python.github.io/setup/"
-urls.Homepage = "https://github.com/applied-python/setup"
-urls.Issues = "https://github.com/applied-python/setup/issues"
-urls.Repository = "https://github.com/applied-python/setup"
+urls.Changelog = "https://github.com/professional-analytics/setup/blob/main/CHANGELOG.md"
+urls.Documentation = "https://professional-analytics.github.io/setup/"
+urls.Homepage = "https://github.com/professional-analytics/setup"
+urls.Issues = "https://github.com/professional-analytics/setup/issues"
+urls.Repository = "https://github.com/professional-analytics/setup"
 
 # === 6. PROJECT SCRIPTS ===
 # Enables running the CLI with uvx

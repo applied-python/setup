@@ -22,9 +22,10 @@ This step needs your GitHub account (step 1) and Git (step 4).
 3. In the left sidebar, click **Emails**.
 4. Check **Keep my email addresses private**.
 5. Check **Block command line pushes that expose my email**.
-6. Copy the address ending in **users.noreply.github.com**.
+6. Find the address ending in **users.noreply.github.com**.
    It appears in the description under **Keep my email addresses private**,
    and looks like **12345678+username@users.noreply.github.com**.
+7. Keep this GitHub page open so you can copy the email address when needed.
 
 <details markdown class="show-me" open>
 <summary>Show me</summary>
@@ -53,10 +54,12 @@ The first two need your details. For each one:
 
 1. Click the copy button on the command, paste it into the terminal,
    and **do not press Enter yet**.
-2. Use the **Left Arrow** key to move into the placeholder in quotes,
-   delete it with **Backspace**, and type your own value.
-   Keep the quotes.
-3. Press **Enter** (**Return** on macOS).
+2. Press the **Left Arrow** key once to move before the closing quote.
+   Use **Backspace** to delete the placeholder, keeping both quotes.
+3. For your name, type your name or alias.
+   For your email, return to GitHub's **Emails** page, copy your noreply
+   address, then return to the terminal and paste it between the quotes.
+4. Press **Enter** (**Return** on macOS).
 
 Your name: replace **Your Name** with your name or alias in the command below:
 
@@ -65,7 +68,7 @@ git config --global user.name "Your Name"
 ```
 
 Your email: replace **ID+USERNAME@users.noreply.github.com**
-with the noreply address you copied in the command below:
+with your actual noreply address from GitHub:
 
 ```shell
 git config --global user.email "ID+USERNAME@users.noreply.github.com"
@@ -75,8 +78,7 @@ git config --global user.email "ID+USERNAME@users.noreply.github.com"
 
 The last one needs no changes.
 Just paste it and press **Enter** (**Return** on macOS).
-It tells any new projects to use a default branch named **main**,
-to match GitHub:
+It sets the default branch name to **main**, to match GitHub:
 
 ```shell
 git config --global init.defaultBranch main
@@ -91,7 +93,7 @@ git config --global init.defaultBranch main
 
 ## Verify
 
-In the same terminal, paste each command and press **Enter** (**Return** on macOS).
+In the same terminal (PowerShell on Windows), paste each command and press **Enter** (**Return** on macOS).
 
 ```shell
 git config --global user.name
@@ -102,7 +104,7 @@ git config --global user.email
 ```
 
 - [ ] **user.name** shows the name you chose.
-- [ ] **user.email** ends in **users.noreply.github.com**.
+- [ ] **user.email** matches your GitHub **noreply** address exactly.
 
 If a value is wrong, run its **git config** command again
 with the corrected value.

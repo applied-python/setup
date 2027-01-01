@@ -1,5 +1,5 @@
 /* ============================================================
-   applied-python.js
+   professional-analytics.js
    - OS picker: guesses the reader's OS, lets them change it,
      remembers the choice, and hides other OS instructions.
    - Network animation pause/play.
@@ -8,7 +8,7 @@
 
 /* === Operating system === */
 
-const AP_OS_KEY = "applied-python:os";
+const AP_OS_KEY = "professional-analytics:os";
 const AP_OS_LABELS = { windows: "Windows", mac: "macOS", linux: "Linux" };
 
 function apGuessOs() {
@@ -159,7 +159,7 @@ function initializeSetupProgress() {
     const clearButton = container.querySelector(".ap-progress-clear");
 
     // WHY: Each site and list keeps its own progress (same origin on GitHub Pages).
-    const storageKey = `applied-python:${container.dataset.progressKey || "setup"}:progress`;
+    const storageKey = `professional-analytics:${container.dataset.progressKey || "setup"}:progress`;
 
     let saved = {};
 
@@ -216,6 +216,8 @@ function initializeSetupProgress() {
         });
         updateProgress();
     });
+
+
 
     container.dataset.initialized = "true";
     summary.hidden = false;

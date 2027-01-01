@@ -8,7 +8,7 @@
   "use strict";
 
   const WORKER_URL =
-    "https://setup-assistant.applied-python.workers.dev";
+    "https://setup-assistant.professional-analytics.workers.dev";
 
   const MAX_QUESTION_CHARS = 1000;
   const MAX_CONTEXT_CHARS = 20000;

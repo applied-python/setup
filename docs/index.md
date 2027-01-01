@@ -72,7 +72,7 @@ for code. -->
 </svg>
 
 <div class="ap-hero-text">
-  <p class="ap-kicker">Applied Python</p>
+  <p class="ap-kicker">Professional Analytics</p>
   <h1>Get ready.</h1>
   <p class="ap-lede">PAVE the way for EPIC projects.</p>
   <p class="ap-lede">Once per computer; takes about an hour.</p>
@@ -84,10 +84,14 @@ for code. -->
 
 <div class="ap-os-picker"></div>
 
+Confirm that the selected operating system matches the computer you are setting up.
+
 ## Steps
 
-Work in order. Each step ends with a check;
-mark a step done only after its check passes.
+Work in order. Each step ends with a verification check.
+Return to this checklist to mark completed steps.
+Mark a step done only after its verification check passes.
+
 Check marks are saved in this browser only.
 Use **Clear all** to start over, for example on a new computer.
 
@@ -115,7 +119,7 @@ Use **Clear all** to start over, for example on a new computer.
 5. [Install VS Code](install-vscode.md) <span class="ap-time">10 min</span>
 6. [Install **uv**](install-uv.md) <span class="ap-time">5 min</span>
 
-### Configure Your Credentials
+### Configure Your Git Identity
 
 7. [Configure Git](configure-git.md) <span class="ap-time">5 min</span>
 
@@ -129,10 +133,18 @@ Use **Clear all** to start over, for example on a new computer.
   Work-managed computers often block installers.
   If yours does, use a personal computer or ask IT to install
   Git, VS Code, and uv for you.
+- **Have access to your email account.**
+  GitHub requires email verification and two-factor authentication.
+- **Use a reliable internet connection.**
+  The setup process downloads software.
 - **Keep this guide open** in one window
   and do the work in another.
 - **Copy and paste commands** rather than retyping them.
   Every code block has a copy button in its top-right corner.
+- **Stop if a verification check fails.**
+  If you cannot resolve the problem, ask for help.
+  Include the step number, your operating system, and the exact error message.
+  Do not include passwords or recovery codes.
 
 ## 🛈 Optional: Automate Steps 2 to 6
 

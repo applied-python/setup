@@ -6,15 +6,17 @@ title: "3. Show file extensions and hidden files"
 
 # Show file extensions and hidden files
 
-By default, your computer hides two things you need to see:
+Your computer may hide two things you need to see:
 
-- **File extensions**, the suffix that shows a file's real type,
+- **File extensions**, the suffixes that identify file formats,
   such as **.py** (Python), **.md** (Markdown), **.csv**, **.toml**,
   or **.json**.
-  Without them, **README.md** and **README.txt** look identical.
-- **Hidden files and folders**, whose names start with a dot,
+  Without visible extensions, **README.md** and **README.txt** look identical.
+- **Hidden files and folders**.
+  Windows can hide items using a file attribute.
+  macOS and Linux may hide names that start with a dot.
+  Professional projects often contain dot-prefixed names,
   such as **.venv**, **.gitignore**, and **.github**.
-  Every Python project relies on them.
 
 ## Change the settings
 
@@ -50,9 +52,11 @@ In File Explorer, open the **View** tab on the ribbon and check
    choose **Finder > Settings** from the menu bar
    (**Preferences** on older macOS), click **Advanced**,
    and check **Show all filename extensions**.
-3. Show hidden files: in any Finder window, press
-   **Cmd** + **Shift** + **.** (period).
-   The same keys hide them again; the setting is remembered.
+3. Open your home folder in Finder by pressing **Cmd** + **Shift** + **H**.
+   If hidden files and folders such as **.Trash** are not visible,
+   press **Cmd** + **Shift** + **.** (period).
+   Hidden items may appear faded.
+   The same keyboard shortcut switches between showing and hiding hidden items.
 
 <details markdown class="show-me" open>
 <summary>Show me</summary>
@@ -76,6 +80,7 @@ In File Explorer, open the **View** tab on the ribbon and check
 ## Verify
 
 - [ ] Files in your **Downloads** folder show extensions, such as **.pdf**.
+      If Downloads is empty, check files in another folder.
 - [ ] Your home folder shows hidden items (they may look faded), such as
   <span class="ap-os" data-os="windows">**AppData**
   (in File Explorer, click the address bar, type **%USERPROFILE%**, and press **Enter**)</span>

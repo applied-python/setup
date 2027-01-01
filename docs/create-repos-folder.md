@@ -19,9 +19,7 @@ All later instructions will assume this location.
     - **Capitalization matters.** Use **Repos**, not **repos**.
     - **Do not use a synced folder.**
       Desktop and Documents are often synced by OneDrive or iCloud.
-      Each project contains a **.venv** folder with thousands of files,
-      and syncing it causes slowdowns and file errors.
-      GitHub stores your pushed project files.
+      Syncing thousands of files causes slowdowns and file errors.
 
 ## Create the Folder
 
@@ -30,22 +28,28 @@ All later instructions will assume this location.
 Run these three commands one at a time.
 Paste each one, then press **Enter** (**Return** on macOS).
 The same commands work on Windows, macOS, and Linux.
+Paste them exactly as shown.
+The terminal replaces **$HOME** with your home folder automatically.
 
-Create the folder:
+Make directory (mkdir) to create the **Repos** folder:
 
 ```shell
 mkdir "$HOME/Repos"
 ```
 
-If **mkdir** reports that the folder already exists, that is fine.
+If **mkdir** reports that the folder already exists, that's fine.
+If **mkdir** reports any other error, stop and ask for help.
 
-Go into the folder:
+Change directory (cd into) the **Repos** folder:
 
 ```shell
 cd "$HOME/Repos"
 ```
 
-Show the folder you are in by running the print-working-directory command (pwd):
+Creating or changing folders may produce no output.
+That is normal.
+
+Print working directory (pwd) to show the folder you are in:
 
 ```shell
 pwd
@@ -66,7 +70,6 @@ pwd
 Once you've done this a few times,
 it's fine to create subfolders by topic or organization,
 such as **Repos/datafun** or **Repos/streaming**.
-Clone each project into the subfolder that fits.
 
 </details>
 
@@ -74,7 +77,10 @@ Clone each project into the subfolder that fits.
 <summary>Why one fixed location?</summary>
 
 One predictable location makes instructions and troubleshooting easier.
-A project's **.venv** can hold thousands of files and hundreds of MB,
-which is why it must stay out of cloud-synced folders.
+
+Choosing a different location is fine, too.
+All related instructions assume this location,
+so just remember to substitute your location
+(and ensure it is not cloud-synced).
 
 </details>

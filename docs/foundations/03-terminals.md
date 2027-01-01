@@ -28,9 +28,12 @@ A **machine terminal** is opened directly on the machine.
 <details markdown>
 <summary>SHOW ME</summary>
 
-- **Windows:** Start Menu / PowerShell
-- **macOS:** Applications / Utilities / Terminal
-- **Linux:** Applications / Terminal
+- **Windows:** Open PowerShell: press the **Windows** key, type **PowerShell**,
+  and press **Enter**.
+- **macOS:** Open Terminal: press **Cmd** + **Space**, type **Terminal**,
+  and press **Return**.
+- **Linux:** Open a terminal: press **Ctrl** + **Alt** + **T**
+  (or open **Terminal** from the applications menu).
 
 Click the close icon (often an X) when done.
 
@@ -47,10 +50,10 @@ significant errors.
 
 ## Common Commands
 
-1. Use **pwd** to print working directory
-2. Use **ls** to list folder contents
-3. Use **cd** to change directory
-4. Use **clear** to keep the terminal readable
+1. Print working directory (**pwd**) to show the current folder
+2. List (**ls**) the folder contents
+3. Change directory (**cd** into) another folder
+4. Clear (**clear**) the terminal to keep it readable
 5. Use **Up Arrow** key and **Down Arrow** key to scroll through past commands
 
 ---

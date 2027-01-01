@@ -50,9 +50,9 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Added
 
-- Established Applied Python Setup as an independent resource.
+- Established Professional Analytics Setup as an independent resource.
 - Preserved machine setup instructions from the Guide to Professional Python.
-- Applied Python landing page and visual identity
+- Professional Analytics landing page and visual identity
   (neutral palette, animated network header).
 - Light, dark, and system appearance options (system by default).
 - Seven-step setup guide with one page per step:
@@ -81,7 +81,7 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 - Configure GitHub Pages to deploy using GitHub Actions.
 - Configure Google Analytics following
-  [SET-UP-GOOGLE-ANALYTICS.md](./SET-UP-GOOGLE-ANALYTICS.md).
+  [SET-UP-GOOGLE-ANALYTICS.md](https://github.com/professional-analytics/.github/blob/main/SET-UP-GOOGLE-ANALYTICS.md).
 - Verify all deployment workflows succeed before tagging.
 
 ## Release Procedure (Required)
@@ -101,9 +101,16 @@ Recommended on Windows. Keep tools updated and check Markdown (requires extra to
 ```shell
 git update-git-for-windows
 uv self update
+
+$env:GITHUB_TOKEN = gh auth token
 uvx pup-clean@latest
 uvx pup-clean@latest --delete
 npx markdownlint-cli2 --fix
+
+# check complexity; no output is good C or below is good
+uvx radon cc src -s -a -n C
+uvx radon cc src -s -a
+uvx radon mi src -s
 ```
 
 Required. Update GitHub Actions and
@@ -113,6 +120,7 @@ for security findings.
 Informational/ignored and some suppressed are fine.
 
 ```shell
+uvx pup-up@latest --write
 uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
 uvx zizmor@latest .github/
 ```
@@ -124,16 +132,16 @@ If Mac/linux, use `bash sit.sh`.
 ./sit.ps1
 uvx cffconvert --validate
 uvx --with packaging validate-pyproject pyproject.toml
+uvx repo-census@latest
 ```
 
-Preview documentation site. Click the provided web address (http://localhost:8000).
-Hit CTRL+c to quit.
+Recommended. Check docs. CTRL+c to quit.
 
 ```shell
 uv run python -m zensical serve
 ```
 
-### Task 4. Commit, push, tag
+### Task 3. Commit, push, tag
 
 ```shell
 git add .
@@ -157,8 +165,8 @@ git push origin :refs/tags/vX.Z.Y
 
 ## Links
 
-[Unreleased]: https://github.com/applied-python/setup/compare/v0.3.0...HEAD
-[0.2.0]: https://github.com/applied-python/setup/releases/tag/v0.2.0
-[0.1.0]: https://github.com/applied-python/setup/releases/tag/v0.1.0
+[Unreleased]: https://github.com/professional-analytics/setup/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/professional-analytics/setup/releases/tag/v0.2.0
+[0.1.0]: https://github.com/professional-analytics/setup/releases/tag/v0.1.0
 
 <!-- markdownlint-enable MD024 -->

@@ -1,231 +1,48 @@
 # ============================================================
-# .github/workflows/deploy-zensical-ga-ai.yml (CUSTOM: ALL-PY-REPOS-GA-AI)
+# SHARED STANDARD: DO NOT EDIT WITHOUT EXPLICIT AUTHORIZATION
+# SOURCE: https://github.com/professional-analytics/.github
 # ============================================================
-# Updated: 2026-12-09
+# .github/workflows/deploy-zensical-ga-ai.yml (CUSTOM CALLER)
+# ============================================================
+# Updated: 2026-12-29
 #
-# WHAT: Publishes the Zensical documentation site with anonymous view
-#       analytics (Google Analytics 4) and integrated AI guide context.
+# Calls the shared Professional Analytics documentation deployment.
 #
-# WHEN: Use INSTEAD OF deploy-zensical.yml in repositories that have
-#       view analytics or an integrated AI guide.
-#       This is an alternative deploy, not an add-on.
-#       It does not wait for or depend on any other workflow.
-#
-# TRIGGER: Push to main, daily schedule (refreshes analytics), or manual.
-#
-# OBS: If deploy-zensical.yml is also present, it detects this file
-#      and skips, so only this workflow publishes the site.
-# OBS: If this file is the only deploy workflow, the site still deploys.
-# OBS: Analytics and AI context steps never block the docs.
-#      If Google credentials are missing or a step fails, the site
-#      deploys with the data files already committed in docs/assets/data/,
-#      and the run shows a warning.
-# OBS: Module names are found automatically:
-#      src/<package>/view_analytics/build_analytics.py
-#      src/<package>/integrated_ai/build_guide_context.py
-#      No per-repository edits are needed.
-#
-# REQ: Repository MUST contain .python-version, uv.lock, and zensical.toml.
-# REQ: Repository Settings > Pages > Build and deployment > Source:
-#      GitHub Actions.
-# REQ: Deployment MUST use the committed uv.lock without updating it.
-# REQ: For view analytics, configure these GitHub Actions repository variables:
-#      GA4_PROPERTY_ID
-#      GA4_SERVICE_ACCOUNT
-#      GCP_WORKLOAD_IDENTITY_PROVIDER
+# REQ: Use INSTEAD OF deploy-zensical.yml.
+# REQ: Pin the reusable workflow to a tested commit SHA.
 # ============================================================
 
-# Name shown in the repo Actions tab.
-name: Docs Deploy (Zensical + GA + AI)
+# ============================================================
+# === ACTIONS TAB NAME FOR THIS WORKFLOW ===
+# ============================================================
+
+name: Docs Deploy (PA - Zensical + GA + AI)
+
+# ============================================================
+# === TRIGGER ON ===
+# ============================================================
 
 on:
   push:
-    branches: [main] # WHY: Deploy docs on every push to GitHub branch `main`.
+    branches: [main]
   schedule:
-    - cron: "0 12 * * *" # WHY: Refresh view analytics daily at 12:00 UTC.
-  workflow_dispatch: # WHY: Allow manual trigger from Actions tab.
+    - cron: "0 12 * * *" # WHY: Refresh view analytics daily.
+  workflow_dispatch:
+
+# ============================================================
+# === PERMISSIONS ===
+# ============================================================
 
 permissions:
-  contents: read # WHY: Needed to checkout code.
+  contents: read
+  pages: write
+  id-token: write
 
-concurrency:
-  group: github-pages
-  cancel-in-progress: false
-  # WHY: GitHub Pages is a shared deployment target.
-  # OBS: Do not cancel an in-progress Pages deployment with another deployment.
-
-env:
-  PYTHONUNBUFFERED: "1" # WHY: Real-time log output in CI.
-  PYTHONIOENCODING: "utf-8" # WHY: Consistent encoding across platforms.
-  UV_FROZEN: "1" # WHY: Deployment MUST use uv.lock without updating it.
+# ============================================================
+# === JOBS ===
+# ============================================================
 
 jobs:
-  # ============================================================
-  # === JOB: BUILD DOCS ===
-  # ============================================================
-
-  build-docs:
-    name: Build Documentation site
-    runs-on: ubuntu-latest
-    timeout-minutes: 30 # WHY: Fail fast if a step hangs unexpectedly.
-
-    permissions:
-      contents: read # WHY: Needed to checkout code.
-      id-token: write # WHY: Required for Google Cloud authentication through GitHub OIDC.
-
-    steps:
-      # ============================================================
-      # === A) ASSEMBLE: Checkout code and set up environment ===
-      # ============================================================
-
-      - name: A1) Checkout repository code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          # WHY: Required so all subsequent steps can access repo files.
-
-      - name: A2) Configure GitHub Pages
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-        # WHY: Sets Pages metadata used by upload-pages-artifact and deploy-pages.
-
-      - name: A3) Install uv (with caching and uv.lock awareness)
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          enable-cache: true
-          cache-dependency-glob: "uv.lock"
-          # WHY: Invalidate dependency cache when the committed lockfile changes.
-
-      - name: A4) Install project Python
-        run: uv python install
-        # WHY: Ensures the Python version declared in .python-version is available.
-
-      - name: A5) Install dependencies from committed lockfile
-        run: uv sync --frozen
-        # WHY: Install dependencies from the committed uv.lock without updating it.
-
-      - name: A6) Show tool versions
-        run: |
-          uv --version
-          uv run python --version
-          uv run python -m zensical --version
-        # WHY: Version output makes deployment logs easier to debug when tools change.
-
-      - name: A7) Find analytics and AI modules
-        id: modules
-        run: |
-          ga="$(ls src/*/view_analytics/build_analytics.py 2>/dev/null | head -n 1 | cut -d/ -f2)"
-          ai="$(ls src/*/integrated_ai/build_guide_context.py 2>/dev/null | head -n 1 | cut -d/ -f2)"
-          echo "analytics=${ga:+$ga.view_analytics.build_analytics}" >> "$GITHUB_OUTPUT"
-          echo "ai=${ai:+$ai.integrated_ai.build_guide_context}" >> "$GITHUB_OUTPUT"
-          if [ -z "$ga" ]; then
-            echo "::warning title=View analytics skipped::No src/<package>/view_analytics/build_analytics.py found."
-          fi
-          if [ -z "$ai" ]; then
-            echo "::warning title=AI context skipped::No src/<package>/integrated_ai/build_guide_context.py found."
-          fi
-        # WHY: The same file works in every repository without editing module names.
-
-      # ============================================================
-      # === B) DATA: View analytics and AI context (never block docs) ===
-      # ============================================================
-
-      - name: B1) Authenticate to Google Cloud
-        id: gcp_auth
-        if: steps.modules.outputs.analytics != ''
-        continue-on-error: true
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
-        with:
-          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          service_account: ${{ vars.GA4_SERVICE_ACCOUNT }}
-        # WHY: Obtain short-lived Google credentials through GitHub OIDC.
-        # OBS: If credentials are missing, the docs still deploy (see B2).
-
-      - name: B2) Generate anonymous view analytics data (GA4 -> view-analytics.json)
-        id: analytics
-        if: steps.gcp_auth.outcome == 'success'
-        continue-on-error: true
-        env:
-          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
-          MODULE: ${{ steps.modules.outputs.analytics }}
-        run: uv run python -m "$MODULE"
-        # WHY: Write docs/assets/data/view-analytics.json before building.
-        # OBS: The generated file contains only anonymous aggregate counts.
-        # OBS: On failure, the committed view-analytics.json is used.
-
-      - name: B3) Generate integrated AI context (guide-context.json)
-        id: ai_context
-        if: steps.modules.outputs.ai != ''
-        continue-on-error: true
-        env:
-          MODULE: ${{ steps.modules.outputs.ai }}
-        run: uv run python -m "$MODULE"
-        # WHY: Write docs/assets/data/guide-context.json before building.
-        # OBS: On failure, the committed guide-context.json is used.
-
-      - name: B4) Flag skipped or failed data steps
-        if: >-
-          steps.gcp_auth.outcome != 'success' ||
-          steps.analytics.outcome == 'failure' ||
-          steps.ai_context.outcome == 'failure'
-        run: echo "::warning title=Data not refreshed::View analytics or AI context was not refreshed. The docs still deploy with committed data."
-        # WHY: Make a stale-data deploy visible without failing the site.
-
-      # ============================================================
-      # === C) BUILD: Build docs ===
-      # ============================================================
-
-      - name: C1) Build docs with Zensical
-        run: uv run python -m zensical build
-        # WHY: Build the static site from the docs/ folder.
-
-      - name: C2) Verify site output exists
-        run: |
-          if [ ! -d "site" ]; then
-            echo "## Documentation build output missing" >> "$GITHUB_STEP_SUMMARY"
-            echo "Expected directory 'site/' was not created." >> "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-        # WHY: Catch a silent build failure before attempting to upload an empty artifact.
-
-      - name: C3) Upload Pages artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: site
-        # WHY: Packages the built static site for the deploy-pages action.
-
-  # ============================================================
-  # === JOB: DEPLOY DOCS ===
-  # ============================================================
-
   deploy-docs:
-    name: Deploy Documentation to GitHub Pages
-    needs: build-docs # WHY: Deploy only the artifact uploaded by the build-docs job.
-    runs-on: ubuntu-latest
-    timeout-minutes: 10 # WHY: Fail fast if a step hangs unexpectedly.
-
-    permissions:
-      pages: write # WHY: Required to deploy to GitHub Pages.
-      id-token: write # WHY: Required by deploy-pages for OIDC authentication.
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-      # WHY: deploy-pages deploys to the github-pages environment.
-      # OBS: Separate job avoids the artifact-listing race that can occur when
-      #      deploy-pages runs immediately after upload in the same job.
-
-    steps:
-      # ============================================================
-      # === D) Deploy docs ===
-      # ============================================================
-
-      - name: D1) Allow artifact availability to propagate
-        run: sleep 10
-        # WHY: Mitigate intermittent GitHub artifact retrieval failures
-        #      immediately after successful artifact uploads.
-
-      - name: D2) Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-        # WHY: Publishes the uploaded artifact to GitHub Pages.
-        # OBS: The deployed URL is shown in the Actions log after this step completes.
+    name: Call Professional Analytics Docs Deploy
+    uses: professional-analytics/.github/.github/workflows/deploy-zensical-ga-ai.yml@56c2e4725accb19661a8d8ddfa373b3cfff55ea4dc9f4a841e26e0365c151194

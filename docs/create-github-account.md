@@ -11,8 +11,12 @@ and recovered.
 It is the standard place professionals keep their work,
 and your profile doubles as a portfolio.
 
-Already have an account? Sign in, confirm two-factor authentication is on,
-and skip to [Verify](#verify).
+Already have an account? Sign in at <https://github.com/>.
+Click your profile picture (top right), choose **Settings**,
+then select **Password and authentication** in the left sidebar.
+
+If two-factor authentication is enabled, skip to [Verify](#verify).
+Otherwise, skip to [Secure your account](#secure-your-account).
 
 <details markdown>
 <summary>Why?</summary>
@@ -53,4 +57,6 @@ Recovery codes can help you regain access if you lose your phone.
 - [ ] You can sign in at <https://github.com/>.
 - [ ] Clicking your profile picture (top right) > **Your profile**
       shows your username.
+- [ ] Your GitHub **Settings > Password and authentication** page
+      confirms that two-factor authentication is enabled.
 - [ ] Your recovery codes are saved somewhere you can find them.

@@ -101,7 +101,8 @@ PowerShell may prevent a `.ps1` script from running because of its execution pol
 
 If you see an error such as **"is not digitally signed"** or
 **"running scripts is disabled on this system"**,
-allow scripts for the current PowerShell window only:
+allow scripts for the current PowerShell window only.
+In the same PowerShell window, paste this and press **Enter**:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass

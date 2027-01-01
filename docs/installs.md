@@ -76,7 +76,8 @@ Unblock-File -LiteralPath "$HOME/Downloads/setup-windows.ps1"
 
 <div class="ap-os" data-os="mac" markdown>
 
-Paste this and press **Return** to make the script runnable:
+Change mode (chmod) to make the script runnable.
+Paste this and press **Return**:
 
 ```shell
 chmod u+x "$HOME/Downloads/setup-mac.sh"
@@ -86,7 +87,8 @@ chmod u+x "$HOME/Downloads/setup-mac.sh"
 
 <div class="ap-os" data-os="linux" markdown>
 
-Paste this and press **Enter** to make the script runnable:
+Change mode (chmod) to make the script runnable.
+Paste this and press **Enter**:
 
 ```shell
 chmod u+x "$HOME/Downloads/setup-linux.sh"
@@ -99,13 +101,15 @@ contact your IT administrator.
 
 ## A: Act
 
-In the same terminal, paste this and press **Enter** (**Return** on macOS):
+In the same terminal (PowerShell on Windows), paste this and press **Enter** (**Return** on macOS):
 
 <div class="ap-os" data-os="windows" markdown>
 
 ```powershell
 & "$HOME/Downloads/setup-windows.ps1"
 ```
+
+![Windows install script running in PowerShell](images/install_script_on_windows.png)
 
 </div>
 
@@ -131,17 +135,22 @@ nothing appears as you type.
 
 ## V: Verify
 
-The script ends with **SETUP RESULTS**, one line per step:
+The script displays **SETUP RESULTS**:
 
-- **PASS**: done. Check that step off on the [Setup guide](index.md) checklist.
-- **CHECK**: open the link printed below it and do that step's **Verify** section.
+- **Congratulations!**: mark the listed steps complete on the
+  [Setup guide](index.md) checklist.
+- **These steps still need attention**: follow the instructions
+  for those steps in the Setup guide.
 
-Step 3 always shows **CHECK**:
-the script changes the settings, but only you can confirm what your file manager shows.
+Always reopen your file manager and
+[verify step 3](view-hidden-files-and-extensions.md#verify)
+to confirm that file extensions and hidden files are visible.
 
 ## E: Exit
 
-Close all terminal windows and VS Code if open
+Press **Enter** (**Return** on macOS) when prompted.
+
+Close all terminal windows
 (on macOS, quit Terminal with **Cmd** + **Q**).
 New terminals see the newly installed tools,
 and the Windows script permission ends.
@@ -149,5 +158,5 @@ and the Windows script permission ends.
 ## Finish your setup
 
 Return to the [Setup guide](index.md),
-finish any step marked **CHECK**,
+finish any steps that still need attention,
 then do step 7, [Configure Git](configure-git.md).
