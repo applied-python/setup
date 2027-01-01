@@ -22,7 +22,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 ACADEMIC_BLOCKS_PATH = PROJECT_ROOT / "data" / "academic_blocks.toml"
 ENROLLMENT_ESTIMATES_PATH = PROJECT_ROOT / "data" / "enrollment_estimates.toml"
 OUTPUT_PATH = PROJECT_ROOT / "docs" / "assets" / "data" / "view-analytics.json"
-SITE_PATH_PREFIX = "/pro-analytics-02/"
+SITE_PATH_PREFIX = "/setup/"
 ACADEMIC_TIMEZONE = "America/Chicago"
 
 type PageAnalyticsFetcher = Callable[

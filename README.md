@@ -25,11 +25,13 @@
 [![Check Links](https://github.com/professional-analytics/setup/actions/workflows/links.yml/badge.svg?branch=main)](https://github.com/professional-analytics/setup/actions/workflows/links.yml)
 [![Dependabot](https://img.shields.io/badge/Dependabot-enabled-brightgreen.svg)](https://github.com/professional-analytics/setup/security)
 [![CodeQL](https://github.com/professional-analytics/setup/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/professional-analytics/setup/actions/workflows/github-code-scanning/codeql)
+
 <!--
 [![Snyk Security](https://snyk.io/test/github/professional-analytics/setup/badge.svg)](https://snyk.io/test/github/professional-analytics/setup)
 -->
 
-> Build with confidence.
+> Prepare a computer for applied professional analytics projects
+> on Windows, macOS, or Linux.
 
 <!--
 REQ: Title, badges, and positioning statement appear before anything else.
@@ -37,12 +39,10 @@ WHY: README opens with exactly one page title, credibility signals,
 then a concise scope statement.
 -->
 
-## Setup Guide
+## Start Here
 
-[**Get Ready**](https://professional-analytics.github.io/setup/)
-
-Prepare a computer for professional Python projects
-on Windows, macOS, or Linux.
+Follow the [**Setup guide**](https://professional-analytics.github.io/setup/)
+once per computer. It takes about an hour. No experience is needed.
 
 ## Overview and Scope
 
@@ -88,17 +88,9 @@ see [SET-UP-INTEGRATED-AI](https://github.com/professional-analytics/.github/blo
 
 [.annotations/annotations.md](./.annotations/annotations.md)
 
-<!--
-WHY: Keep decision rationale close to code and configuration.
--->
-
 ## Citation
 
 [CITATION.cff](./CITATION.cff)
-
-<!--
-WHY: Support correct citation and attribution.
--->
 
 ## Documentation
 
@@ -107,7 +99,3 @@ WHY: Support correct citation and attribution.
 ## License
 
 [MIT](./LICENSE)
-
-<!--
-WHY: Provide terms of reuse and limits of liability.
--->
