@@ -17,7 +17,7 @@ You tell Git your name and email later, in step 7.
 <details markdown>
 <summary>Why?</summary>
 
-Git records a history of every saved change, so work can be reviewed,
+Git records a history of committed changes, so work can be reviewed,
 undone, shared, and recovered.
 Git is used with GitHub, but they are different:
 

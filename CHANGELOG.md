@@ -13,6 +13,41 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.3.0] - 2027-01-01
+
+### Added
+
+- Checks for the operating system and processor type before downloading installers.
+- Check for an existing Git installation on Windows.
+- Verification of the default branch name in Configure Git.
+- What to do when a verification check fails, and what to include when asking for help.
+- Image of the Windows install script running in PowerShell.
+- Link to the Python Developer Tooling Handbook.
+
+### Changed
+
+- Renamed Applied Python Setup to Professional Analytics Setup, with a new site address.
+- Setup steps cover only what is needed before opening a project.
+- Same words every time for opening PowerShell (Windows) or a terminal (macOS, Linux).
+- Commands introduced by name, such as "Change directory (cd into)".
+- Git identity steps explain how to replace each placeholder.
+- Install scripts list completed steps and steps that need attention,
+  and stay open until the results are reviewed.
+- Documentation deploys with the shared Professional Analytics workflow.
+
+### Fixed
+
+- Git records committed changes, not every saved change.
+
+### Removed
+
+- Windows Smart App Control page and checks (moved to the EPIC guide).
+- Optional VS Code extensions list on the VS Code page (still under Troubleshooting).
+- Google Analytics and AI assistant instructions (moved to the organization's .github repository).
+- SECURITY.md (now provided by the organization) and shape scripts.
+
+---
+
 ## [0.2.0] - 2026-12-11
 
 ### Added
@@ -132,7 +167,16 @@ If Mac/linux, use `bash sit.sh`.
 ./sit.ps1
 uvx cffconvert --validate
 uvx --with packaging validate-pyproject pyproject.toml
-uvx repo-census@latest
+```
+
+Alternatively:
+
+```shell
+$env:GITHUB_TOKEN = gh auth token
+uvx pup-clean@latest --delete
+uvx pup-up@latest --write
+uvx pup-sit@latest
+uvx pup-check@latest
 ```
 
 Recommended. Check docs. CTRL+c to quit.
@@ -165,7 +209,8 @@ git push origin :refs/tags/vX.Z.Y
 
 ## Links
 
-[Unreleased]: https://github.com/professional-analytics/setup/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/professional-analytics/setup/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/professional-analytics/setup/releases/tag/v0.3.0
 [0.2.0]: https://github.com/professional-analytics/setup/releases/tag/v0.2.0
 [0.1.0]: https://github.com/professional-analytics/setup/releases/tag/v0.1.0
 

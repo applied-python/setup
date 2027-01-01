@@ -1,8 +1,8 @@
 #!/bin/bash
 # ============================================================
-# setup-linux.sh (APPLIED-PYTHON/SETUP)
+# setup-linux.sh (PROFESSIONAL-ANALYTICS/SETUP)
 # ============================================================
-# Updated: 2026-12-11
+# Updated: 2027-01-01
 # FOR: Linux (Debian/Ubuntu and Fedora families).
 #      Other distributions may require manual installation.
 #
@@ -285,7 +285,7 @@ fi
 
 printf '\n'
 printf '%s\n' '============================================================'
-printf 'APPLIED PYTHON SETUP RESULTS\n'
+printf 'PROFESSIONAL ANALYTICS SETUP RESULTS\n'
 printf '%s\n' '============================================================'
 
 if [ "${#completed[@]}" -gt 0 ]; then

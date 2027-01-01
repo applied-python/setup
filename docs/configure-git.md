@@ -9,7 +9,7 @@ title: "7. Configure Git"
 
 # Configure Git
 
-Git records a name and email with every change you save.
+Git records a name and email with every change you commit.
 In a public repository, anyone can see them,
 so use GitHub's private **noreply** address instead of your personal email.
 
@@ -103,8 +103,13 @@ git config --global user.name
 git config --global user.email
 ```
 
+```shell
+git config --global init.defaultBranch
+```
+
 - [ ] **user.name** shows the name you chose.
 - [ ] **user.email** matches your GitHub **noreply** address exactly.
+- [ ] **init.defaultBranch** shows **main**.
 
 If a value is wrong, run its **git config** command again
 with the corrected value.

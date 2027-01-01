@@ -1,60 +1,106 @@
-# CONTRIBUTING.md
+<!--
+============================================================
+SHARED STANDARD: DO NOT EDIT WITHOUT EXPLICIT AUTHORIZATION
+SOURCE: https://github.com/pup-pack/templates
+============================================================
+CONTRIBUTING.md (ALL-PY-SRC-REPOS)
+REQ: To keep local changes, add CUSTOM to the line above.
+     pup-up will then skip updates to this file.
+============================================================
+WHAT: How to set up the project, check changes, and contribute.
+-->
 
-Thank you for helping improve this project.
+# Contributing
 
-This repository is central infrastructure.
-Changes should make the instructions clearer,
-more accurate, easier to follow, or easier to maintain.
+Contributions are welcome.
 
-## Before Changing Content
+Please open an issue or discussion before making substantial changes.
 
-Review the relevant instructions in `README.md`.
-For release and versioning expectations, use `CHANGELOG.md`.
+## Development Setup
 
-## Contribution Expectations
-
-Contributions should:
-
-- use clear, direct language;
-- preserve instructional intent;
-- avoid unnecessary tool churn;
-- keep instructions cross-platform and consistent;
-- include updated navigation when modifying documentation pages;
-- keep generated files and source files clearly separated;
-- pass configured checks before committing.
-
-## AI-assisted Contributions
-
-AI tools may be used to draft, review, or improve changes.
-The human contributor remains responsible for the submitted work, including:
-
-- checking accuracy,
-- reviewing generated changes,
-- verifying commands,
-- ensuring no private data or credentials are included,
-- confirming that the final change fits the intended purpose.
-
-AI assistance does not replace human review.
-
-## Run Checks
-
-Run the repository checks before committing:
+Open a machine terminal where you want to clone the repository.
 
 ```shell
-git add -A
+git clone https://github.com/professional-analytics/setup
+cd setup
+code .
+```
+
+Open a VS Code terminal.
+
+## Prepare the Environment
+
+Install the required Python version and synchronize
+the project environment with the committed lockfile.
+
+```shell
+uv sync
+```
+
+## Automated Quality Checks
+
+Install and update the Git hooks.
+
+```shell
+uvx prek install --force
+uvx prek update
+```
+
+Stage files and run the configured quality checks,
+including Ruff formatting and linting.
+
+```shell
+git add .
 uvx prek run --all-files
 ```
 
-Some hooks may modify files.
-If that happens, review the changes, then re-run (UP ARROW):
+Some checks automatically correct files.
+Review the changes, stage them, and run the checks again.
 
 ```shell
+git add .
 uvx prek run --all-files
 ```
 
-## Terminals
+## Validate
 
-Commands are typically run from the root project folder unless otherwise stated
-in an integrated VS Code terminal.
+Check types, run tests, and build the documentation.
 
-Windows users should use PowerShell, not the old Command Window.
+```shell
+uv run ty check
+uv run python -m pytest
+uv run python -m zensical build
+```
+
+## Preview Documentation
+
+```shell
+uv run python -m zensical serve
+```
+
+Open the displayed local web address.
+Press Ctrl+C to stop the server.
+
+## Save Progress
+
+Review all changes before committing and pushing.
+
+```shell
+git add .
+git commit -m "Describe changes"
+git push -u origin main
+```
+
+## Development Automation
+
+An optional command automates the environment preparation,
+quality checks, and validation steps described above.
+It works the same on Windows, macOS, and Linux.
+
+```shell
+uvx pup-sit@latest
+```
+
+## Release
+
+See the release procedure in [CHANGELOG.md](./CHANGELOG.md).

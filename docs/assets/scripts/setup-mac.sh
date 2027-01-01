@@ -1,8 +1,8 @@
 #!/bin/bash
 # ============================================================
-# setup-mac.sh (APPLIED-PYTHON/SETUP)
+# setup-mac.sh (PROFESSIONAL-ANALYTICS/SETUP)
 # ============================================================
-# Updated: 2026-12-11
+# Updated: 2027-01-01
 # FOR: macOS (Intel or Apple Silicon).
 #      Compatible with macOS system Bash 3.2.
 #
@@ -265,7 +265,7 @@ fi
 
 printf '\n'
 printf '%s\n' '============================================================'
-printf 'APPLIED PYTHON SETUP RESULTS\n'
+printf 'PROFESSIONAL ANALYTICS SETUP RESULTS\n'
 printf '%s\n' '============================================================'
 
 if [ "${#completed[@]}" -gt 0 ]; then

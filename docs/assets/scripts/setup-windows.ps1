@@ -1,5 +1,5 @@
 # ============================================================
-# setup-windows.ps1 (APPLIED-PYTHON/SETUP)
+# setup-windows.ps1 (PROFESSIONAL-ANALYTICS/SETUP)
 # ============================================================
 # Updated: 2027-01-01
 # FOR: Windows (PowerShell 5.1 or later).
@@ -271,7 +271,7 @@ $failures = @($results | Where-Object Status -ne 'PASS')
 
 Write-Host ''
 Write-Host '============================================================'
-Write-Host 'APPLIED PYTHON SETUP RESULTS'
+Write-Host 'PROFESSIONAL ANALYTICS SETUP RESULTS'
 Write-Host '============================================================'
 
 if ($completed.Count -gt 0) {
