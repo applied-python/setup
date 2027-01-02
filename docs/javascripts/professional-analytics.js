@@ -2,7 +2,7 @@
    professional-analytics.js
    - OS picker: guesses the reader's OS, lets them change it,
      remembers the choice, and hides other OS instructions.
-   - Network animation pause/play.
+   - Home page picture pause/play.
    - Setup progress checkboxes on the home page, with Clear all.
    ============================================================ */
 
@@ -111,32 +111,32 @@ function initializeOsPicker() {
     apSetOs(document.documentElement.dataset.apOs, false);
 }
 
-/* === Network animation === */
+/* === Home page picture animation === */
 
 function initializeAnimation() {
-    const svg = document.querySelector(".ap-network");
+    const svg = document.querySelector(".ap-art");
     const button = document.querySelector(".ap-animation-toggle");
 
     if (!svg || !button || button.dataset.initialized) return;
 
     // WHY: Respect the user's system accessibility preference.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        svg.classList.add("ap-paused");
+    // OBS: With reduced motion, CSS shows the finished picture until Play.
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function isPaused() {
+        return reduced
+            ? !svg.classList.contains("ap-play")
+            : svg.classList.contains("ap-paused");
     }
 
     function updateButton() {
-        const paused = svg.classList.contains("ap-paused");
+        const paused = isPaused();
         button.textContent = paused ? "Play animation" : "Pause animation";
         button.setAttribute("aria-pressed", String(paused));
     }
 
     button.addEventListener("click", () => {
-        svg.classList.toggle("ap-paused");
-        // Reduced-motion CSS pauses by default; an explicit Play overrides it.
-        svg.querySelectorAll(".ap-pulses path").forEach((path) => {
-            path.style.animationPlayState =
-                svg.classList.contains("ap-paused") ? "paused" : "running";
-        });
+        svg.classList.toggle(reduced ? "ap-play" : "ap-paused");
         updateButton();
     });
 

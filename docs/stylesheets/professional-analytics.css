@@ -1,7 +1,8 @@
 /* ============================================================
    professional-analytics.css
    Visual identity for Professional Analytics documentation.
-   Neutral ink/paper palette with one green accent.
+   Neutral ink/paper palette with one green accent,
+   plus five bright chart colors for the home page pictures.
    Light, dark, and system themes are set in zensical.toml.
    ============================================================ */
 
@@ -11,6 +12,15 @@
   --ap-ink: #0e1211;
   --ap-accent: #006747;
   --ap-glow: #6ee7b7;
+
+  /* Chart colors for the home page pictures: change them here.
+     WHY: Bright, because the hero stays dark in light and dark themes.
+     OBS: The org banner SVG in the .github repo has its own copy. */
+  --ap-c1: #34d399; /* green */
+  --ap-c2: #60a5fa; /* blue */
+  --ap-c3: #fbbf24; /* amber */
+  --ap-c4: #fb7185; /* coral */
+  --ap-c5: #a78bfa; /* violet */
 }
 
 [data-md-color-scheme="default"] {
@@ -106,53 +116,159 @@
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* === Network animation === */
+/* === Home page picture === */
 
-.ap-network {
+/* --ap-t is the clock for a whole picture: it runs from 0 to 100, then repeats.
+   Each part sets --s, the time it starts.
+   WHY: One clock keeps every part in step and makes Pause simple.
+   WHY: The initial value, 90, is the finished picture. It shows when
+   animation is off, so reduced motion never shows an empty chart. */
+@property --ap-t {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 90;
+}
+
+/* --ap-k is one message's progress along its route, from 0 to 1. */
+@property --ap-k {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes ap-clock {
+  from { --ap-t: 0; }
+  to   { --ap-t: 100; }
+}
+
+@keyframes ap-message {
+  from { --ap-k: 0; }
+  to   { --ap-k: 1; }
+}
+
+@keyframes ap-blink {
+  0%, 50%   { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.md-typeset .ap-art {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: 0.75rem;
+  right: 1.25rem;
+  width: 40%;
+  height: calc(100% - 2.75rem); /* WHY: Leave room for the Pause button. */
   z-index: -1;
   pointer-events: none;
-  /* Fade the network out behind the title. */
-  -webkit-mask-image: linear-gradient(90deg, transparent 15%, #000 55%);
-  mask-image: linear-gradient(90deg, transparent 15%, #000 55%);
+  animation: ap-clock 12s linear infinite;
 }
 
-.ap-links path {
+.ap-art text {
+  fill: #ffffff;
+  font-size: 14px;
+  text-anchor: middle;
+}
+
+.ap-art .ap-small { font-size: 12px; }
+.ap-art .ap-start { text-anchor: start; }
+
+/* The whole picture fades out at the end of each cycle. */
+.ap-cycle {
+  opacity: clamp(0, (96 - var(--ap-t)) / 6, 1);
+}
+
+.ap-line,
+.ap-draw {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.16);
-  stroke-width: 1;
+  stroke: #3d4643;
+  stroke-width: 1.5;
 }
 
-.ap-nodes circle {
-  fill: rgba(255, 255, 255, 0.5);
+/* Lines that draw themselves need pathLength="100". */
+.ap-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100px * (1 - clamp(0, (var(--ap-t) - var(--s)) / 12, 1)));
 }
 
-.ap-pulses path {
-  fill: none;
-  stroke: var(--ap-glow);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  /* pathLength="100": a short light segment, then a long gap. */
-  stroke-dasharray: 3 200;
-  stroke-dashoffset: 3;
-  animation: ap-travel var(--d, 6s) linear var(--t, 0s) infinite;
+.ap-trend {
+  stroke: #ffffff;
+  stroke-width: 2;
 }
 
-@keyframes ap-travel {
-  from { stroke-dashoffset: 3; }
-  to   { stroke-dashoffset: -100; }
+.ap-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transform: scaleY(clamp(0, (var(--ap-t) - var(--s)) / 9, 1));
 }
 
-.ap-network.ap-paused .ap-pulses path {
+/* Parts that light up: faint at first, then bright. */
+.ap-show {
+  opacity: calc(0.12 + 0.88 * clamp(0, (var(--ap-t) - var(--s)) / 5, 1));
+}
+
+.ap-box {
+  fill: #171b1a;
+  stroke-width: 1.5;
+}
+
+.ap-cursor {
+  animation: ap-blink 1.6s linear infinite;
+}
+
+/* Kafka Setup: a message goes into the broker and out to its topic.
+   --in and --out are the vertical distances from the broker's center. */
+.ap-message {
+  --a: clamp(0, var(--ap-k) * 4, 1);
+  --b: clamp(0, var(--ap-k) * 4 - 1, 1);
+  --c: clamp(0, var(--ap-k) * 4 - 2, 1);
+  --d: clamp(0, var(--ap-k) * 4 - 3, 1);
+  opacity: min(clamp(0, var(--ap-k) * 12, 1), clamp(0, (1 - var(--ap-k)) * 12, 1));
+  transform: translate(
+    calc(350px + 80px * var(--a) + 80px * var(--b) + 50px * var(--c) + 88px * var(--d)),
+    calc(85px + 1px * var(--in) * (1 - var(--a)) + 1px * var(--out) * var(--c))
+  );
+  animation: ap-message 9s linear infinite;
+}
+
+/* Kafka: a message goes from Producer up to Topic, then down to Consumer. */
+.ap-send {
+  --k: clamp(0, (var(--ap-t) - var(--s)) / 14, 1);
+  --a: clamp(0, var(--k) * 3, 1);
+  --b: clamp(0, var(--k) * 3 - 1, 1);
+  --c: clamp(0, var(--k) * 3 - 2, 1);
+  opacity: min(clamp(0, var(--k) * 50, 1), clamp(0, (1 - var(--k)) * 50, 1));
+  transform: translate(
+    calc(490px + 34px * var(--a) + 56px * var(--b)),
+    calc(112px - 44px * var(--a) + 34px * var(--c))
+  );
+}
+
+.ap-art.ap-paused,
+.ap-art.ap-paused * {
   animation-play-state: paused;
 }
 
+/* Reduced motion shows the finished picture until the reader chooses Play. */
 @media (prefers-reduced-motion: reduce) {
-  .ap-pulses path {
-    animation-play-state: paused;
+  .ap-art:not(.ap-play),
+  .ap-art:not(.ap-play) * {
+    animation: none;
+  }
+}
+
+/* Narrow screens: the picture goes below the title, not behind it. */
+@media screen and (max-width: 66em) {
+  .md-typeset .ap-hero {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 2.25rem;
+  }
+
+  .md-typeset .ap-art {
+    position: static;
+    order: 1;
+    width: 100%;
+    height: 9rem;
+    margin-top: 1rem;
   }
 }
 
