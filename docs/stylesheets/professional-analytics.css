@@ -80,7 +80,7 @@
   overflow: hidden;
   isolation: isolate;
   margin: 0 0 1.5rem;
-  padding: 2.25rem 2rem 2rem;
+  padding: 1.25rem 1.5rem;
   border-radius: 0.5rem;
   background: var(--ap-ink);
   color: #ffffff;
@@ -92,7 +92,7 @@
 
 .md-typeset .ap-hero-text {
   position: relative;
-  max-width: 28rem;
+  max-width: min(28rem, 60%); /* WHY: Keep the right side for the picture. */
 }
 
 .md-typeset .ap-kicker {
@@ -101,6 +101,19 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--ap-glow);
+}
+
+.md-typeset .ap-kicker a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(110, 231, 183, 0.4);
+  text-underline-offset: 0.2em;
+}
+
+.md-typeset .ap-kicker a:hover,
+.md-typeset .ap-kicker a:focus-visible {
+  color: #ffffff;
+  text-decoration-color: currentColor;
 }
 
 .md-typeset .ap-hero h1 {
@@ -153,10 +166,10 @@
 
 .md-typeset .ap-art {
   position: absolute;
-  top: 0.75rem;
-  right: 1.25rem;
-  width: 40%;
-  height: calc(100% - 2.75rem); /* WHY: Leave room for the Pause button. */
+  top: 1.25rem; /* WHY: Line up with the top of the title text. */
+  right: 1.5rem;
+  width: 34%;
+  height: min(6.5rem, calc(100% - 3.25rem)); /* WHY: Stay small; leave room for the Pause button. */
   z-index: -1;
   pointer-events: none;
   animation: ap-clock 12s linear infinite;
@@ -255,20 +268,24 @@
   }
 }
 
-/* Narrow screens: the picture goes below the title, not behind it. */
-@media screen and (max-width: 66em) {
+/* Phones: a small picture goes below the title, not behind it. */
+@media screen and (max-width: 37.5em) {
   .md-typeset .ap-hero {
     display: flex;
     flex-direction: column;
-    padding-bottom: 2.25rem;
+    padding-bottom: 2rem;
+  }
+
+  .md-typeset .ap-hero-text {
+    max-width: none;
   }
 
   .md-typeset .ap-art {
     position: static;
     order: 1;
     width: 100%;
-    height: 9rem;
-    margin-top: 1rem;
+    height: 5.5rem;
+    margin-top: 0.75rem;
   }
 }
 

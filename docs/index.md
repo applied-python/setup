@@ -31,7 +31,7 @@ for code. -->
 </svg>
 
 <div class="ap-hero-text">
-  <p class="ap-kicker">Professional Analytics</p>
+  <p class="ap-kicker"><a href="https://github.com/professional-analytics">Professional Analytics</a></p>
   <h1>Get ready.</h1>
   <p class="ap-lede">PAVE the way for EPIC projects.</p>
   <p class="ap-lede">Once per computer; takes about an hour.</p>
